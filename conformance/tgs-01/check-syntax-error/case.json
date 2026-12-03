@@ -1,0 +1,9 @@
+{
+  "id": "tgs-01/check-syntax-error",
+  "standard": "TGS-1",
+  "kind": "check",
+  "program": "program.glot",
+  "expectFailure": true,
+  "expectLocation": "3:5",
+  "why": "`let` must be followed by a name; the checker reports a syntax error (GLT-E0001) at line 3, column 5, and exits with a failure."
+}

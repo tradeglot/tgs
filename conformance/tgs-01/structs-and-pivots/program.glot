@@ -1,0 +1,17 @@
+glot 0.3
+indicator "structs and pivots" (overlay = true)
+
+let m = ta.macd(close, 1, 2, 2)
+let d = ta.dmi(2, 2)
+let ph = ta.pivothigh(high, 1, 1)
+let pl = ta.pivotlow(low, 1, 1)
+let hr = time.hour(time, "UTC+7")
+let a = plot(close, "close")
+let b = plot(open, "open", color = color.with_alpha(#3b82f6, 0.25))
+fill(a, b, color = close > open ? #22c55e : color.down)
+plot(m.hist, "hist")
+plot(d.plus, "plus")
+plot(ph, "ph")
+plot(pl, "pl")
+plot(hr, "hour")
+plotshape(close > open, title = "up", shape = triangle_up, at = below_bar)

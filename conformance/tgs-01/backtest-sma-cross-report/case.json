@@ -1,0 +1,13 @@
+{
+  "id": "tgs-01/backtest-sma-cross-report",
+  "standard": "TGS-1",
+  "kind": "backtest",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "options": {
+    "costs": "none",
+    "inSamplePct": 50
+  },
+  "expected": "expected.json",
+  "why": "SMA(2) and SMA(3) cross strategy with the Pine fill model and a netting account, run as a backtest with a 50/50 split and costs turned off. The report must state costs.included = false and count 1 trial. How the trades come about: SMA(2) crosses over SMA(3) on bar 4 (9.5 > 9.33 after 8.5 <= 9). The buy of `50% × 10,000 / 11 = 454.5454` units (rounded down to 0.0001) fills at the next open, 11. The cross under on bar 7 closes at the next open, 9: `-2 × 454.5454 = -909.0908`. SL 7 and TP 17 are never reached. Only the paths listed in expected.json are compared."
+}

@@ -1,0 +1,10 @@
+{
+  "id": "tgs-01/structs-and-pivots",
+  "standard": "TGS-1",
+  "kind": "run",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "expected": "expected.csv",
+  "tolerance": 1e-09,
+  "why": "MACD(1, 2, 2) on bar 2: line = 13 − (2/3·13 + 1/3·10.5) = 0.833, signal seeds with the mean of lines 0.5 and 0.833 = 0.667, hist = 0.167. DMI(2, 2) on bar 2: +DM 1 and 2 average 1.5, TR 2 and 3 (bar 0 is `na`) average 2.5, +DI = 60. The high 14 on bar 2 beats 12 and ties nothing on the right, so `ta.pivothigh(high, 1, 1)` shows 14 on bar 3 (one bar late); the low 8 on bar 5 shows on bar 6. `time.hour` of 22:13 UTC in `UTC+7` is 5."
+}

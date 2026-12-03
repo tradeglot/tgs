@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Run the TGS conformance cases against a Glot implementation.
+
+  python3 scripts/run_conformance.py --validate           # check the case files only (CI)
+  python3 scripts/run_conformance.py --glot path/to/glot  # run every case with that command
+
+Each case folder holds case.json (format: conformance/README.md) and its files. The runner
+drives the `glot` command line (`run`, `backtest`, `check`); another implementation can be
+tested by putting a wrapper with the same arguments first. Standard library only.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import io
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CASES = ROOT / "conformance"
+KINDS = {"run": ("program", "data", "expected"), "backtest": ("program", "data", "expected"),
+         "check": ("program",)}
+
+
+def load_cases(only: str | None) -> list[tuple[Path, dict]]:
+    out = []
+    for f in sorted(CASES.rglob("case.json")):
+        case = json.loads(f.read_text(encoding="utf-8"))
+        if only and only not in case["id"]:
+            continue
+        out.append((f.parent, case))
+    return out
+
+
+def validate(folder: Path, case: dict) -> list[str]:
+    problems = []
+    for key in ("id", "standard", "kind", "why"):
+        if key not in case:
+            problems.append(f"missing `{key}`")
+    kind = case.get("kind")
+    if kind not in KINDS:
+        return problems + [f"unknown kind {kind!r}"]
+    for key in KINDS[kind]:
+        if key not in case:
+            problems.append(f"missing `{key}`")
+        elif not (folder / case[key]).is_file():
+            problems.append(f"{case[key]} does not exist")
+    expected_id = f"{folder.parent.name}/{folder.name}"
+    if case.get("id") != expected_id:
+        problems.append(f"id should be {expected_id!r}")
+    return problems
+
+
+def same_cell(want: str, got: str, tol: float) -> bool:
+    if want == got:
+        return True
+    try:
+        a, b = float(want), float(got)
+    except ValueError:
+        return False
+    return abs(a - b) <= tol * max(1.0, abs(a))
+
+
+def compare_csv(expected: str, actual: str, tol: float) -> list[str]:
+    want = list(csv.reader(io.StringIO(expected)))
+    got = list(csv.reader(io.StringIO(actual)))
+    if want[:1] != got[:1]:
+        return [f"header differs: want {want[:1]}, got {got[:1]}"]
+    if len(want) != len(got):
+        return [f"{len(got) - 1} rows, want {len(want) - 1}"]
+    diffs = []
+    for r, (w, g) in enumerate(zip(want[1:], got[1:]), 1):
+        for c, (a, b) in enumerate(zip(w, g)):
+            if not same_cell(a, b, tol):
+                diffs.append(f"row {r} column {want[0][c]}: want {a!r}, got {b!r}")
+    return diffs[:10]
+
+
+def dig(doc, path: str):
+    for key in path.split("."):
+        doc = doc[key]
+    return doc
+
+
+def run_case(glot: str, folder: Path, case: dict) -> list[str]:
+    prog = str(folder / case["program"])
+    if case["kind"] == "check":
+        p = subprocess.run([glot, "check", prog], capture_output=True, text=True)
+        out = p.stdout + p.stderr
+        problems = []
+        if case.get("expectFailure") and p.returncode == 0:
+            problems.append("check passed, a failure was expected")
+        if case.get("expectLocation") and f":{case['expectLocation']}:" not in out:
+            problems.append(f"no error at {case['expectLocation']} in: {out.strip()[:200]}")
+        return problems
+    data = str(folder / case["data"])
+    expected = (folder / case["expected"]).read_text(encoding="utf-8")
+    if case["kind"] == "run":
+        p = subprocess.run([glot, "run", prog, "--data", data], capture_output=True, text=True)
+        if p.returncode:
+            return [f"run failed: {p.stderr.strip()[:200]}"]
+        return compare_csv(expected, p.stdout, case.get("tolerance", 1e-9))
+    opts = case.get("options", {})
+    args = [glot, "backtest", prog, "--data", data, "--at", "0"]
+    if opts.get("costs") == "none":
+        args.append("--no-costs")
+    if "inSamplePct" in opts:
+        args += ["--in-sample", str(opts["inSamplePct"])]
+    p = subprocess.run(args, capture_output=True, text=True)
+    if p.returncode:
+        return [f"backtest failed: {p.stderr.strip()[:200]}"]
+    report = json.loads(p.stdout)
+    problems = []
+    for path, want in json.loads(expected).items():
+        try:
+            got = dig(report, path)
+        except (KeyError, TypeError):
+            problems.append(f"{path}: missing")
+            continue
+        if got != want:
+            problems.append(f"{path}: want {want!r}, got {got!r}")
+    return problems
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--glot", default=os.environ.get("GLOT_BIN"))
+    ap.add_argument("--validate", action="store_true", help="check case files only")
+    ap.add_argument("--only", help="run cases whose id contains this text")
+    a = ap.parse_args()
+    if not a.validate and not a.glot:
+        ap.error("give --glot PATH (or GLOT_BIN), or --validate")
+    failed = 0
+    cases = load_cases(a.only)
+    for folder, case in cases:
+        problems = validate(folder, case)
+        if not problems and not a.validate:
+            problems = run_case(a.glot, folder, case)
+        if problems:
+            failed += 1
+            print(f"FAIL {case.get('id', folder)}")
+            for p in problems:
+                print(f"  {p}")
+    print(f"conformance: {len(cases) - failed} of {len(cases)} cases pass"
+          + (" (case files only)" if a.validate else ""))
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

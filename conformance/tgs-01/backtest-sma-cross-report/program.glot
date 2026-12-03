@@ -1,0 +1,19 @@
+glot 0.3
+
+strategy "SMA cross" (overlay = true, fill = pine, account = netting)
+
+input fast = 2
+input slow = 3
+
+let f = ta.sma(close, fast)
+let s = ta.sma(close, slow)
+
+if f crosses_over s and position.size == 0 {
+    trade.buy(size = equity_pct(50%), sl = dist.price(4), tp = dist.price(6), id = "L", reason = "sma_cross_up")
+}
+if f crosses_under s and position.side == buy {
+    trade.close("L", reason = "sma_cross_down")
+}
+
+plot(position.size, "size")
+plot(account.equity, "equity")

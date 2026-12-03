@@ -1,0 +1,21 @@
+{
+  "schema": "glot-report/1.0",
+  "trials": 1,
+  "costs.included": false,
+  "segments.inSample.trades": 0,
+  "segments.outOfSample.trades": 2,
+  "segments.outOfSample.netProfit": {
+    "amount": "-259.74",
+    "currency": "USD"
+  },
+  "segments.outOfSample.grossProfit": {
+    "amount": "649.35",
+    "currency": "USD"
+  },
+  "segments.outOfSample.grossLoss": {
+    "amount": "909.09",
+    "currency": "USD"
+  },
+  "segments.outOfSample.winRate": 0.5,
+  "segments.outOfSample.longestLosingStreak": 1
+}
