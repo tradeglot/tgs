@@ -1,0 +1,13 @@
+glot 0.3
+
+indicator "ta volatility and changes"
+
+plot(ta.wma(close, 3), "wma3")
+plot(ta.stdev(close, 3), "stdev3")
+plot(ta.stdev(close, 3, biased = false), "stdev3_sample")
+plot(ta.change(close), "change1")
+plot(ta.mom(close, 2), "mom2")
+plot(ta.roc(close, 2), "roc2")
+plot(ta.cum(close), "cum")
+plot(ta.tr(handle_na = false), "tr")
+plot(ta.atr(3), "atr3")

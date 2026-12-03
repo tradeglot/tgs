@@ -1,0 +1,10 @@
+{
+  "id": "tgs-01/ta-volatility-and-changes",
+  "standard": "TGS-1",
+  "kind": "run",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "expected": "expected.csv",
+  "tolerance": 1e-09,
+  "why": "on bar 2 (closes 10, 9, 8) WMA(3) = (10 + 2·9 + 3·8) / 6 = 8.667, population stdev = sqrt(2/3) = 0.8165 (sample: 1), ROC(2) = 100 · (8 − 10) / 10 = −20. TR on bar 3 (high 11, low 8, previous close 8) = 3. ATR(3) seeds with the mean of TR 0, 1, 1 (bar 0 counts high − low) = 0.667, then (3 + 2 · 0.667) / 3 = 1.444. `ta.tr(handle_na = false)` is `na` on bar 0."
+}

@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.tradeglot.com/glotpkg/1/manifest.schema.json",
+  "title": ".glotpkg v1 manifest",
+  "description": "Draft 0.1. Standard: TGS-3, standards/tgs-03-package/README.md.",
+  "type": "object",
+  "required": ["format", "name", "version", "kind", "glot", "compiler", "entry", "declaration", "inputs", "requires", "cost", "portability", "dependencies", "models", "entries", "tests", "license", "encryption"],
+  "properties": {
+    "format": { "const": "glotpkg/1" },
+    "name": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,38}/[a-z0-9][a-z0-9_-]{0,63}$" },
+    "version": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?$" },
+    "kind": { "enum": ["indicator", "strategy", "expert", "library"] },
+    "glot": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+$" },
+    "compiler": {
+      "type": "object",
+      "required": ["version", "bytecodeVersion", "tzdata", "currencyTable"],
+      "properties": {
+        "version": { "type": "string" },
+        "bytecodeVersion": { "type": "integer", "minimum": 1 },
+        "tzdata": { "type": "string", "pattern": "^[0-9]{4}[a-z]$" },
+        "currencyTable": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "entry": { "type": "string" },
+    "declaration": {
+      "type": "object",
+      "properties": {
+        "fill": { "enum": ["pine", "mt5"] },
+        "processOnClose": { "type": "boolean" },
+        "account": { "enum": ["netting", "hedging"] },
+        "calcOn": { "enum": ["close", "tick"] },
+        "timeframe": { "type": "string" },
+        "overlay": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "type", "default"],
+        "properties": {
+          "name": { "type": "string" },
+          "type": { "type": "string", "description": "Glot type, for example int, float<px>, pct, bool, string, symbol, timeframe, source" },
+          "default": { "type": ["string", "number", "boolean"] },
+          "optimize": { "type": "boolean", "default": true },
+          "choices": { "type": "array", "items": { "type": ["string", "number"] } },
+          "min": { "type": "number" },
+          "max": { "type": "number" },
+          "step": { "type": "number" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "requires": {
+      "type": "object",
+      "properties": {
+        "universeSize": { "type": "integer", "minimum": 0 },
+        "dataSeries": { "type": "integer", "minimum": 0 },
+        "historyDepth": { "type": "integer", "minimum": 0 },
+        "mlOperators": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "cost": { "$ref": "#/$defs/Cost" },
+    "portability": {
+      "type": "object",
+      "required": ["score"],
+      "properties": {
+        "score": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "missing": { "type": "array", "items": { "enum": ["risk_sizing", "data_driven_sl_tp", "canonical_symbols", "explicit_time_zones", "slippage_and_risk_block", "no_compat"] } }
+      },
+      "additionalProperties": false
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "version", "packageHash"],
+        "properties": {
+          "name": { "type": "string" },
+          "version": { "type": "string" },
+          "packageHash": { "$ref": "#/$defs/Sha256" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "models": { "type": "array", "items": { "$ref": "#/$defs/Entry" } },
+    "entries": { "type": "array", "items": { "$ref": "#/$defs/Entry" }, "minItems": 1 },
+    "converted": {
+      "type": "object",
+      "required": ["sourceLanguage", "converterVersion", "aiAssisted"],
+      "properties": {
+        "sourceLanguage": { "enum": ["pine-v4", "pine-v5", "pine-v6", "mql4", "mql5"] },
+        "converterVersion": { "type": "string" },
+        "aiAssisted": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "tests": {
+      "type": "object",
+      "required": ["count"],
+      "properties": { "count": { "type": "integer", "minimum": 0 } },
+      "additionalProperties": false
+    },
+    "license": { "type": "string" },
+    "encryption": { "const": "none", "description": "v1 readers reject any other value; buyer-bound encryption is reserved for a later version" }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "Sha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "Entry": {
+      "type": "object",
+      "required": ["path", "sha256", "size"],
+      "properties": {
+        "path": { "type": "string", "pattern": "^(?!/)(?!.*\\.\\.)[A-Za-z0-9._/-]{1,255}$" },
+        "sha256": { "$ref": "#/$defs/Sha256" },
+        "size": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "Cost": {
+      "type": "object",
+      "required": ["steps_per_bar_p95", "memory_peak", "min_level"],
+      "properties": {
+        "steps_per_bar_p95": { "type": "integer", "minimum": 0 },
+        "memory_peak": { "type": "integer", "minimum": 0, "description": "Bytes" },
+        "min_level": { "enum": [1, 2, 3], "description": "Smallest resource level (1, 2 or 3) whose limits the package fits in; see the Glot spec resource limits" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "format": "glotpkg/1",
+  "name": "lananh/gold-breakout",
+  "version": "1.0.0",
+  "kind": "strategy",
+  "glot": "0.3",
+  "compiler": { "version": "0.1.0", "bytecodeVersion": 1, "tzdata": "2026a", "currencyTable": "2026.1" },
+  "entry": "gold_breakout",
+  "declaration": { "fill": "mt5", "account": "netting", "calcOn": "close", "timeframe": "M15", "overlay": true },
+  "inputs": [ { "name": "len", "type": "int", "default": 20, "optimize": true, "min": 5, "max": 100, "step": 1 } ],
+  "requires": { "universeSize": 1, "dataSeries": 1, "historyDepth": 200 },
+  "cost": { "steps_per_bar_p95": 4200, "memory_peak": 1048576, "min_level": 1 },
+  "portability": { "score": 85, "missing": ["no_compat"] },
+  "dependencies": [],
+  "models": [],
+  "entries": [ { "path": "bytecode/gold_breakout.glbc", "sha256": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "size": 18432 } ],
+  "tests": { "count": 3 },
+  "license": "LicenseRef-proprietary",
+  "encryption": "none"
+}

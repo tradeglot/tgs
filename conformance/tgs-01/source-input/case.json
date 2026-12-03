@@ -1,0 +1,10 @@
+{
+  "id": "tgs-01/source-input",
+  "standard": "TGS-1",
+  "kind": "run",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "expected": "expected.csv",
+  "tolerance": 1e-09,
+  "why": "`input src = close` follows the close on every bar (10, 12, 8, 10, 14, ...), so `ta.change(src)` is 2, −4, 2, 4 from bar 1."
+}

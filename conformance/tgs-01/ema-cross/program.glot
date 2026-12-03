@@ -1,0 +1,14 @@
+glot 0.3
+
+indicator "EMA cross" (overlay = true)
+
+input fastLen = 2 (title = "Fast", min = 1)
+input slowLen = 3 (title = "Slow", min = 1)
+
+let f = ta.ema(close, fastLen)
+let s = ta.sma(close, slowLen)
+
+plot(f, "fast", color = color.up)
+plot(s, "slow", color = color.down)
+plot(f crosses_over s, "cross_up")
+plot(close - close[1], "change")

@@ -1,0 +1,7 @@
+glot 0.3
+indicator "source input"
+
+input src = close
+let change = ta.change(src)
+plot(src)
+plot(change)

@@ -1,0 +1,47 @@
+# TradeGlot Standards (TGS)
+
+TGS is the numbered, versioned set of standards behind Glot: the language, packages, testing, conversion, data, interfaces, AI rules and signals. Developers, integrating brokers and AI tools build against the same written rules, and every standard comes with an automatic checker.
+
+> **Status: in development.** Glot is not released yet. Every standard here is a draft or planned, and may change before its 1.0 version is accepted through a [proposal](proposals/README.md).
+
+## The standards
+
+| No. | Standard | Status | Normative text |
+| --- | --- | --- | --- |
+| [TGS-1](standards/tgs-01-language.md) | The Glot language | Draft 0.3 | [glot-spec](https://github.com/tradeglot/glot-spec); conformance cases in [`conformance/tgs-01/`](conformance/tgs-01/) |
+| [TGS-2](standards/tgs-02-code-style.md) | Glot code style | Planned | |
+| [TGS-3](standards/tgs-03-package/README.md) | Product package (`.glotpkg`) | Draft 0.1 | This repository, with manifest schema |
+| [TGS-4](standards/tgs-04-testing.md) | Strategy testing | Planned | Report format in [glot-report-schema](https://github.com/tradeglot/glot-report-schema) |
+| [TGS-5](standards/tgs-05-conversion.md) | Conversion from Pine Script and MQL | Planned | Mappings in [glot-spec](https://github.com/tradeglot/glot-spec) |
+| [TGS-6](standards/tgs-06-api.md) | API and events | Planned | Engine interface in [glot-engine-protocol](https://github.com/tradeglot/glot-engine-protocol) |
+| [TGS-7](standards/tgs-07-execution-adapter.md) | Execution adapter | Planned | |
+| [TGS-8](standards/tgs-08-data.md) | Data | Draft 0.1 | [glot-candle-format](https://github.com/tradeglot/glot-candle-format) |
+| [TGS-9](standards/tgs-09-interface.md) | Interface | Planned | |
+| [TGS-10](standards/tgs-10-security.md) | Security and compliance | Planned | |
+| [TGS-11](standards/tgs-11-ai.md) | AI | Planned | Tools in [glot-mcp](https://github.com/tradeglot/glot-mcp), skills in [glot-skills](https://github.com/tradeglot/glot-skills) |
+| [TGS-13](standards/tgs-13-signals/README.md) | Signals | Draft 1.0 (proposal) | This repository, with message schema |
+
+TGS-12 covers internal engineering process and is not published.
+
+Some rules hold across every standard: AI never places a real-money order and a language model is never in the real-time decision loop; real money always carries a gold label and a confirmation step, paper trading a teal label; numbers use the international format (4,116.40); no standard allows a promise of profit.
+
+## Layout
+
+| Path | Content | License |
+| --- | --- | --- |
+| `standards/` | One file or folder per standard, with schemas and examples where the standard carries data | CC BY 4.0 (text), Apache 2.0 (schemas) |
+| `conformance/` | Conformance suites: case files and expected results ([format](conformance/README.md)) | Apache 2.0 |
+| `proposals/` | The change process and accepted proposals | CC BY 4.0 |
+| `scripts/` | `run_conformance.py` (run the suites), `check_schemas.py` (validate examples) | Apache 2.0 |
+
+## Check
+
+```bash
+python3 scripts/run_conformance.py --validate          # case files
+python3 scripts/run_conformance.py --glot path/to/glot # run the suites against an implementation
+python3 -m pip install jsonschema && python3 scripts/check_schemas.py
+```
+
+Contributions need a signed [CLA](CLA.md); see [CONTRIBUTING.md](CONTRIBUTING.md). Names and logos: [TRADEMARKS.md](TRADEMARKS.md).
+
+Trading involves risk of loss. Nothing in these standards is investment advice.

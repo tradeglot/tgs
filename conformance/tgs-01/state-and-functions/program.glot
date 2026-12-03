@@ -1,0 +1,29 @@
+glot 0.3
+
+indicator "State and functions"
+
+const scale = 50%
+
+fn half(x: float) = x * scale
+
+fn range_pct(len: int = 2) -> float {
+    let hi = ta.highest(high, len)
+    let lo = ta.lowest(low, len)
+    if hi == lo { na } else { (close - lo) / (hi - lo) * 100 }
+}
+
+var ups = 0
+if close > close[1] {
+    ups += 1
+}
+
+let r = ta.rsi(close, 2)
+let label = r > 50 ? 1 : 0
+
+plot(ups, "ups")
+plot(half(close), "half")
+plot(range_pct(), "range2")
+plot(range_pct(3), "range3")
+plot(math.max(r, 40.0), "rsi_floor")
+plot(nz(r[1], -1.0), "rsi_prev")
+plot(label, "label")

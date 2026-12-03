@@ -1,0 +1,10 @@
+{
+  "id": "tgs-01/state-and-functions",
+  "standard": "TGS-1",
+  "kind": "run",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "expected": "expected.csv",
+  "tolerance": 1e-09,
+  "why": "RSI(2) seeds `au = (2 + 0) / 2 = 1`, `ad = (0 + 4) / 2 = 2`, giving 33.33 on bar 2. `range_pct()` and `range_pct(3)` are two call sites, so each keeps its own `ta.highest` state."
+}
