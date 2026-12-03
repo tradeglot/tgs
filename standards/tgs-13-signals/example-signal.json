@@ -8,13 +8,37 @@
   "valid_until": "2026-12-02T10:20:03.120Z",
   "action": "open",
   "position_key": "pos_5TzR8",
-  "instrument": { "id": "TG:FX:XAUUSD", "ref_price": 4116.4, "ref_source": "tradeglot-ref", "ref_time": "2026-12-02T10:15:03.050Z" },
+  "instrument": {
+    "id": "TG:FX:XAUUSD",
+    "ref_price": "4116.40",
+    "ref_source": "tradeglot-ref",
+    "ref_time": "2026-12-02T10:15:03.050Z"
+  },
   "side": "buy",
-  "order": { "type": "market", "limit_price": null },
-  "size": { "mode": "risk_pct", "value": 1.0 },
-  "stop_loss": { "unit": "price", "distance": 7.8 },
-  "take_profit": { "unit": "price", "distance": 15.6 },
-  "max_slippage": { "unit": "price", "value": 1.5 },
+  "order": {
+    "type": "market",
+    "limit_price": null
+  },
+  "size": {
+    "mode": "risk_pct",
+    "value": "1.0"
+  },
+  "stop_loss": {
+    "unit": "price",
+    "distance": "7.80"
+  },
+  "take_profit": {
+    "unit": "price",
+    "distance": "15.60"
+  },
+  "max_slippage": {
+    "unit": "price",
+    "value": "1.50"
+  },
   "reason_code": "breakout_long",
-  "signature": { "alg": "ed25519", "key_id": "tg-sig-2026-12", "value": "example-not-a-real-signature" }
+  "signature": {
+    "alg": "ed25519",
+    "key_id": "tg-sig-2026-12",
+    "value": "example-not-a-real-signature"
+  }
 }

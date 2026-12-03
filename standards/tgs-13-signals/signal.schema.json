@@ -4,87 +4,292 @@
   "title": "TGS-13 signal message 1.0",
   "description": "Draft proposal. Standard: standards/tgs-13-signals/README.md.",
   "type": "object",
-  "required": ["spec", "signal_id", "seq", "bot_id", "bot_version", "issued_at", "valid_until", "action", "position_key", "instrument", "signature"],
+  "required": [
+    "spec",
+    "signal_id",
+    "seq",
+    "bot_id",
+    "bot_version",
+    "issued_at",
+    "valid_until",
+    "action",
+    "position_key",
+    "instrument",
+    "signature"
+  ],
   "properties": {
-    "spec": { "const": "TGS-13/1.0" },
-    "signal_id": { "type": "string", "pattern": "^sig_" },
-    "seq": { "type": "integer", "minimum": 1 },
-    "bot_id": { "type": "string", "pattern": "^bot_" },
-    "bot_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+" },
-    "issued_at": { "type": "string", "format": "date-time" },
-    "valid_until": { "type": "string", "format": "date-time" },
-    "action": { "enum": ["open", "modify", "close", "cancel"] },
-    "position_key": { "type": "string", "pattern": "^pos_" },
+    "spec": {
+      "const": "TGS-13/1.0"
+    },
+    "signal_id": {
+      "type": "string",
+      "pattern": "^sig_"
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "bot_id": {
+      "type": "string",
+      "pattern": "^bot_"
+    },
+    "bot_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+"
+    },
+    "issued_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "valid_until": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "action": {
+      "enum": [
+        "open",
+        "modify",
+        "close",
+        "cancel"
+      ]
+    },
+    "position_key": {
+      "type": "string",
+      "pattern": "^pos_"
+    },
     "instrument": {
       "type": "object",
-      "required": ["id", "ref_price", "ref_source", "ref_time"],
+      "required": [
+        "id",
+        "ref_price",
+        "ref_source",
+        "ref_time"
+      ],
       "properties": {
-        "id": { "type": "string", "pattern": "^TG:(FX|CR|EQ|IX|CM|FU|BD):[A-Z0-9:._-]+$" },
-        "ref_price": { "type": "number", "exclusiveMinimum": 0 },
-        "ref_source": { "type": "string" },
-        "ref_time": { "type": "string", "format": "date-time" }
+        "id": {
+          "type": "string",
+          "pattern": "^TG:(FX|CR|EQ|IX|CM|FU|BD):[A-Z0-9:._-]+$"
+        },
+        "ref_price": {
+          "$ref": "#/$defs/PositiveDecimal"
+        },
+        "ref_source": {
+          "type": "string"
+        },
+        "ref_time": {
+          "type": "string",
+          "format": "date-time"
+        }
       },
       "additionalProperties": false
     },
-    "side": { "enum": ["buy", "sell"] },
+    "side": {
+      "enum": [
+        "buy",
+        "sell"
+      ]
+    },
     "order": {
       "type": "object",
-      "required": ["type"],
+      "required": [
+        "type"
+      ],
       "properties": {
-        "type": { "enum": ["market", "limit", "stop"] },
-        "limit_price": { "type": ["number", "null"] }
+        "type": {
+          "enum": [
+            "market",
+            "limit",
+            "stop"
+          ]
+        },
+        "limit_price": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/PositiveDecimal"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
       },
       "additionalProperties": false
     },
     "size": {
       "type": "object",
-      "required": ["mode", "value"],
+      "required": [
+        "mode",
+        "value"
+      ],
       "properties": {
-        "mode": { "enum": ["risk_pct", "equity_pct", "fraction"] },
-        "value": { "type": "number", "exclusiveMinimum": 0 }
+        "mode": {
+          "enum": [
+            "risk_pct",
+            "equity_pct",
+            "fraction"
+          ]
+        },
+        "value": {
+          "$ref": "#/$defs/PositiveDecimal"
+        }
       },
       "additionalProperties": false
     },
-    "stop_loss": { "$ref": "#/$defs/Distance" },
-    "take_profit": { "$ref": "#/$defs/Distance" },
+    "stop_loss": {
+      "$ref": "#/$defs/Distance"
+    },
+    "take_profit": {
+      "$ref": "#/$defs/Distance"
+    },
     "max_slippage": {
       "type": "object",
-      "required": ["unit", "value"],
-      "properties": { "unit": { "enum": ["price", "pip"] }, "value": { "type": "number", "minimum": 0 } },
+      "required": [
+        "unit",
+        "value"
+      ],
+      "properties": {
+        "unit": {
+          "enum": [
+            "price",
+            "pip"
+          ]
+        },
+        "value": {
+          "$ref": "#/$defs/Decimal"
+        }
+      },
       "additionalProperties": false
     },
-    "reason_code": { "type": "string", "pattern": "^[a-z0-9_]{1,64}$" },
+    "reason_code": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]{1,64}$"
+    },
     "signature": {
       "type": "object",
-      "required": ["alg", "key_id", "value"],
-      "properties": { "alg": { "const": "ed25519" }, "key_id": { "type": "string" }, "value": { "type": "string" } },
+      "required": [
+        "alg",
+        "key_id",
+        "value"
+      ],
+      "properties": {
+        "alg": {
+          "const": "ed25519"
+        },
+        "key_id": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
       "additionalProperties": false
     }
   },
   "allOf": [
     {
-      "if": { "properties": { "action": { "const": "open" } } },
-      "then": { "required": ["side", "order", "size", "stop_loss"] }
+      "if": {
+        "properties": {
+          "action": {
+            "const": "open"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "side",
+          "order",
+          "size",
+          "stop_loss"
+        ]
+      }
     },
     {
-      "if": { "properties": { "size": { "properties": { "mode": { "const": "fraction" } } } }, "required": ["size"] },
-      "then": { "properties": { "action": { "const": "close" }, "size": { "properties": { "value": { "maximum": 1 } } } } }
+      "if": {
+        "properties": {
+          "size": {
+            "properties": {
+              "mode": {
+                "const": "fraction"
+              }
+            }
+          }
+        },
+        "required": [
+          "size"
+        ]
+      },
+      "then": {
+        "properties": {
+          "action": {
+            "const": "close"
+          },
+          "size": {
+            "properties": {
+              "value": {
+                "pattern": "^(0\\.[0-9]+|1(\\.0+)?)$"
+              }
+            }
+          }
+        }
+      }
     }
   ],
   "additionalProperties": false,
   "$defs": {
     "Distance": {
       "type": "object",
-      "required": ["unit", "distance"],
+      "required": [
+        "unit",
+        "distance"
+      ],
       "properties": {
-        "unit": { "enum": ["price", "pip", "atr"] },
-        "distance": { "type": "number", "exclusiveMinimum": 0 },
-        "atr_period": { "type": "integer", "minimum": 1 },
-        "atr_timeframe": { "type": "string" }
+        "unit": {
+          "enum": [
+            "price",
+            "pip",
+            "atr"
+          ]
+        },
+        "distance": {
+          "$ref": "#/$defs/PositiveDecimal"
+        },
+        "atr_period": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "atr_timeframe": {
+          "type": "string"
+        }
       },
-      "if": { "properties": { "unit": { "const": "atr" } } },
-      "then": { "required": ["atr_period", "atr_timeframe"] },
+      "if": {
+        "properties": {
+          "unit": {
+            "const": "atr"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "atr_period",
+          "atr_timeframe"
+        ]
+      },
       "additionalProperties": false
+    },
+    "Decimal": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+      "description": "Non-negative decimal number written as a string, for example \"4116.40\". Trailing zeros are kept and are part of the signed body."
+    },
+    "PositiveDecimal": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Decimal"
+        }
+      ],
+      "not": {
+        "pattern": "^0(\\.0+)?$"
+      }
     }
   }
 }
