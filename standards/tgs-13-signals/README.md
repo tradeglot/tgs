@@ -19,13 +19,13 @@ TGS-13 is a signed, versioned message format for trade signals that a Glot bot e
   "valid_until": "2026-12-02T10:20:03.120Z",
   "action": "open",
   "position_key": "pos_5Tz…",
-  "instrument": { "id": "TG:FX:XAUUSD", "ref_price": 4116.40, "ref_source": "tradeglot-ref", "ref_time": "2026-12-02T10:15:03.050Z" },
+  "instrument": { "id": "TG:FX:XAUUSD", "ref_price": "4116.40", "ref_source": "tradeglot-ref", "ref_time": "2026-12-02T10:15:03.050Z" },
   "side": "buy",
   "order": { "type": "market", "limit_price": null },
-  "size": { "mode": "risk_pct", "value": 1.0 },
-  "stop_loss": { "unit": "price", "distance": 7.80 },
-  "take_profit": { "unit": "price", "distance": 15.60 },
-  "max_slippage": { "unit": "price", "value": 1.50 },
+  "size": { "mode": "risk_pct", "value": "1.0" },
+  "stop_loss": { "unit": "price", "distance": "7.80" },
+  "take_profit": { "unit": "price", "distance": "15.60" },
+  "max_slippage": { "unit": "price", "value": "1.50" },
   "reason_code": "breakout_long",
   "signature": { "alg": "ed25519", "key_id": "tg-sig-2026-12", "value": "…" }
 }
@@ -37,6 +37,7 @@ TGS-13 is a signed, versioned message format for trade signals that a Glot bot e
 - `size.mode`: `risk_pct` (percent of equity risked down to the stop), `equity_pct` (percent of equity as notional), `fraction` (only for `close`). Lots are never sent: the receiver converts to lots for each account and broker.
 - Stop and target are positive distances from the fill price, in unit `price`, `pip` or `atr` (with `atr_period` and `atr_timeframe`). The receiver places them on the correct side for `side`.
 - The reference price is the TradeGlot mid price at emission time. The receiver drops the order when the account's broker price differs by more than `max_slippage` (or a tighter threshold its user set) and records the reason.
+- Prices, distances, slippage and sizes are decimal strings (`"4116.40"`), never JSON numbers. A binary float cannot hold most decimal prices exactly, and RFC 8785 rewrites numbers (`4116.40` becomes `4116.4`), so strings keep the tick precision the sender meant and make the signed bytes the same in every language. Receivers parse them with a decimal type.
 - After `valid_until` the message must not be executed.
 - `seq` increases by one per bot; a receiver detects gaps and duplicates with it.
 - Every message carries an Ed25519 signature over the canonical body without `signature` (JSON Canonicalization Scheme, RFC 8785). Public keys will be published at a well-known URL before the first release.
