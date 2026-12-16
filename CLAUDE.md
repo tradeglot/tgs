@@ -22,6 +22,6 @@ TradeGlot Standards (TGS-1..13, TGS-12 internal and not here): standard texts, s
 - A standard, its schema and its conformance cases change in the same pull request; behavior changes go through a proposal.
 - Every expected value in a case is worked out by hand from the spec and explained in `why`; never paste an engine's output without checking it.
 - Within a major version only additions. Changing a field's meaning is a new major version.
-- No standard may let AI place a real-money order or promise profit.
+- No standard may let AI place a real-money order outside the authority the user grants (TGS-11), move funds, or promise profit.
 - Public repository rules: no internal paths, records or plan details (`python3 scripts/check_public.py`).
 - Docs, comments and commits in US English; numbers in the international format.
