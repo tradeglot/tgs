@@ -29,7 +29,7 @@ TGS is the numbered, versioned set of standards behind Glot: the language, packa
 | [TGS-3](standards/tgs-03-package/README.md) | Product package (`.glotpkg`) | Draft 0.1 | This repository, with manifest schema |
 | [TGS-4](standards/tgs-04-testing.md) | Strategy testing | Planned | Report format in [glot-report-schema](https://github.com/tradeglot/glot-report-schema) |
 | [TGS-5](standards/tgs-05-conversion.md) | Conversion from Pine Script and MQL | Planned | Mappings in [glot-spec](https://github.com/tradeglot/glot-spec) |
-| [TGS-6](standards/tgs-06-api.md) | API and events | Planned | Engine interface in [glot-engine-protocol](https://github.com/tradeglot/glot-engine-protocol) |
+| [TGS-6](standards/tgs-06-api/README.md) | API and events | Draft 0.1 (proposal) | This repository, with catalog and webhook schemas; engine interface in [glot-engine-protocol](https://github.com/tradeglot/glot-engine-protocol) |
 | [TGS-7](standards/tgs-07-execution-adapter.md) | Execution adapter | Planned | |
 | [TGS-8](standards/tgs-08-data.md) | Data | Draft 0.1 | [glot-candle-format](https://github.com/tradeglot/glot-candle-format) |
 | [TGS-9](standards/tgs-09-interface.md) | Interface | Planned | |
