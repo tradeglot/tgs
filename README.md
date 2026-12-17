@@ -39,7 +39,7 @@ TGS is the numbered, versioned set of standards behind Glot: the language, packa
 
 TGS-12 covers internal engineering process and is not published.
 
-Some rules hold across every standard: AI never places a real-money order and a language model is never in the real-time decision loop; real money always carries a gold label and a confirmation step, paper trading a teal label; numbers use the international format (4,116.40); no standard allows a promise of profit.
+Some rules hold across every standard: AI places a real-money order only within the authority the user grants (checked outside the model, never moving funds) and a language model is never in the tick-level decision loop; real money always carries a gold label and a confirmation step, paper trading a teal label; numbers use the international format (4,116.40); no standard allows a promise of profit.
 
 ## Layout
 
