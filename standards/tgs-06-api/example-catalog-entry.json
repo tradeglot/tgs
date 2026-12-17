@@ -1,0 +1,23 @@
+{
+  "id": "example-exchange",
+  "name": "Example Exchange",
+  "kind": ["execution_venue", "data_source"],
+  "listing": "research",
+  "summary": "Made-up venue that shows every field of a catalog entry.",
+  "markets": ["crypto"],
+  "methods": [
+    { "type": "mcp", "auth": "oauth2", "official": true, "hosting": "hosted", "can": ["market_data", "account_read", "order_place"], "adapter": "planned", "docs_url": "https://example.com/docs/mcp" },
+    { "type": "rest", "auth": "api_key", "official": true, "hosting": "n/a", "can": ["market_data", "account_read", "order_place"], "adapter": "planned", "docs_url": "https://example.com/docs/api", "notes": "Key with trade permission only; withdrawal off; IP allowlist." },
+    { "type": "websocket", "auth": "none", "official": true, "hosting": "n/a", "can": ["market_data"], "adapter": "planned" }
+  ],
+  "max_level": "A3",
+  "setup": {
+    "fastest_method": "mcp",
+    "minutes": 2,
+    "needs": ["Example Exchange account with 2FA"],
+    "steps": ["Press Connect", "Sign in at Example Exchange and approve read access", "Back in TradeGlot, press Test connection"]
+  },
+  "safety": { "no_withdrawal": true, "ip_allowlist": true, "isolated_account": true, "paper_or_demo": true },
+  "tags": ["spot", "example"],
+  "verified": { "date": "2026-12-17", "source": "made-up example" }
+}

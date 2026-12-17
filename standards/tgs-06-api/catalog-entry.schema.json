@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.tradeglot.com/partner-connection/0.1/catalog-entry.schema.json",
+  "title": "TradeGlot partner catalog entry 0.1",
+  "description": "One third party a user can find and connect during setup. Rules: TGS-6 (standards/tgs-06-api/README.md).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "kind", "listing", "markets", "methods", "max_level", "setup", "safety", "verified"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "name": { "type": "string", "minLength": 1 },
+    "kind": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/kind" } },
+    "listing": { "enum": ["research", "listed", "tested", "partner"] },
+    "summary": { "type": "string", "maxLength": 240 },
+    "markets": {
+      "type": "array", "uniqueItems": true,
+      "items": { "enum": ["crypto", "fx", "metals", "stocks", "etf", "options", "futures", "cfd", "any"] }
+    },
+    "regions_note": { "type": "string" },
+    "methods": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/method" } },
+    "max_level": { "$ref": "#/$defs/level" },
+    "setup": {
+      "type": "object", "additionalProperties": false, "required": ["fastest_method", "minutes", "steps"],
+      "properties": {
+        "fastest_method": { "$ref": "#/$defs/method_type" },
+        "minutes": { "type": "integer", "minimum": 1, "maximum": 120 },
+        "needs": { "type": "array", "items": { "type": "string" } },
+        "steps": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+      }
+    },
+    "safety": {
+      "type": "object", "additionalProperties": false, "required": ["no_withdrawal"],
+      "properties": {
+        "no_withdrawal": { "const": true, "description": "The connection used by TradeGlot can never withdraw or transfer funds." },
+        "ip_allowlist": { "type": "boolean" },
+        "isolated_account": { "type": "boolean", "description": "Venue offers a separate funded account for agents (sub-account, partition)." },
+        "venue_limits": { "type": "string", "description": "Limits the venue itself enforces on agents or keys." },
+        "paper_or_demo": { "type": "boolean" }
+      }
+    },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "verified": {
+      "type": "object", "additionalProperties": false, "required": ["date", "source"],
+      "properties": {
+        "date": { "type": "string", "format": "date" },
+        "source": { "type": "string" }
+      }
+    }
+  },
+  "$defs": {
+    "kind": { "enum": ["data_source", "ai_provider", "execution_venue", "copy_platform", "alert_source", "ai_client"] },
+    "level": { "enum": ["A0", "A1", "A2", "A3"] },
+    "method_type": { "enum": ["mcp", "rest", "websocket", "webhook_in", "webhook_out", "ea_bridge"] },
+    "method": {
+      "type": "object", "additionalProperties": false, "required": ["type", "auth", "can", "adapter"],
+      "properties": {
+        "type": { "$ref": "#/$defs/method_type" },
+        "auth": { "enum": ["oauth2", "api_key", "hmac_key", "connection_token", "venue_consent", "none"] },
+        "official": { "type": "boolean", "description": "Run by the third party itself, not a community project." },
+        "hosting": { "enum": ["hosted", "local", "n/a"] },
+        "can": {
+          "type": "array", "minItems": 1, "uniqueItems": true,
+          "items": { "enum": ["market_data", "account_read", "order_draft", "order_place", "paper", "signals", "sign_in", "code_tools", "alerts"] }
+        },
+        "adapter": { "enum": ["live", "planned", "none"], "description": "State of TradeGlot's side of this method." },
+        "docs_url": { "type": "string", "format": "uri" },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}
