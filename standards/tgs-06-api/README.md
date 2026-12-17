@@ -34,6 +34,14 @@ TradeGlot acts only for the account owner on the owner's accounts. No connection
 
 A partner may offer several methods. The catalog lists them all; setup offers the fastest safe one first (§9).
 
+### 2.1 The TradeGlot MCP hub
+
+All MCP traffic goes through one endpoint, `mcp.tradeglot.com` (stateless MCP, being built; the code tools are live today at `studio-preview.tradeglot.com/api/mcp` and move there). Tools are grouped by namespace: `glot.*` (code), one namespace per partner (for example `<partner>.*`), and `account.*` and `orders.*` for the user's venues. A user sees only the namespaces they switched on and the scopes their token carries.
+
+A partner joins the hub by registering its own MCP server, its OAuth client and its tool list. TradeGlot reviews every tool before it is listed. Read and analytics tools are passed through under the partner's namespace; **partner tools that write, trade or move money are never passed through**: orders reach a venue only through `orders.*`, after the authority and risk checks in §4.
+
+MetaTrader 5 accounts connect through an EA in the user's own terminal (Windows, Wine on macOS and Linux, or a VPS) that calls out to the hub with a per-terminal key the user can revoke. TradeGlot never asks for an MT5 password and never hosts customers' terminals.
+
 ## 3. Sign-in and credentials
 
 Order of preference, best first:
