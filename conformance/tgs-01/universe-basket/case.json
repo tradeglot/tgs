@@ -1,0 +1,17 @@
+{
+  "id": "tgs-01/universe-basket",
+  "standard": "TGS-1",
+  "kind": "backtest",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "others": {
+    "TG:FX:AAA": "aaa.csv",
+    "TG:FX:BBB": "bbb.csv"
+  },
+  "options": {
+    "costs": "none",
+    "inSamplePct": 50
+  },
+  "expected": "expected.json",
+  "why": "A two-symbol basket (spec §9.7) with the Pine fill model, a netting account, costs off and a 50/50 split. Every bar is flat (open = high = low = close). The chart bars only set the clock (times 1000 to 6000). AAA closes 10, 11, 12, 11, 13, 14; BBB has no bar at 4000, so with align = fill_forward its lined-up closes are 20, 19, 21, 21, 21, 22. Inside `each`, `close` and `close[1]` are the symbol's own. Bar 1 (2000): AAA rises 10 -> 11 with no position, so it buys risk_pct(1%) with sl = dist.price(2): 1% of 10,000 = 100 of risk over a distance of 2 = 50 units. Bar 2 (3000): the order fills at the open, 12. BBB rises 19 -> 21 and asks to buy, but the basket already holds one open position and the risk block allows max_open_positions = 1, counted over the whole basket: refused with GLT-R1008. Bar 3 (4000): AAA falls 12 -> 11, so its position is closed; the close fills at the next open, 13: pnl = 50 x (13 - 12) = 50. Bar 4 (5000): AAA rises 11 -> 13 with no position: buy sized from the shared equity 10,050: 100.50 / 2 = 50.25 units. BBB's filled bar (21 -> 21) does not rise. Bar 5 (6000): AAA's order fills at 14; BBB rises 21 -> 22 and is refused again (GLT-R1008). End of data closes AAA at 14: pnl 0. So 2 trades, net profit 50.00, one win and one trade at zero (win rate 0.5). The split boundary is 1000 + 5000 x 50% = 3500: in-sample is bars 1000 to 3000 with no closed trade, out-of-sample 4000 to 6000 with both (exits at 5000 and 6000). Only the paths listed in expected.json are compared."
+}

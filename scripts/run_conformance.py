@@ -49,6 +49,9 @@ def validate(folder: Path, case: dict) -> list[str]:
             problems.append(f"missing `{key}`")
         elif not (folder / case[key]).is_file():
             problems.append(f"{case[key]} does not exist")
+    for sym, f in case.get("others", {}).items():
+        if not (folder / f).is_file():
+            problems.append(f"others: {f} ({sym}) does not exist")
     expected_id = f"{folder.parent.name}/{folder.name}"
     if case.get("id") != expected_id:
         problems.append(f"id should be {expected_id!r}")
@@ -82,8 +85,16 @@ def compare_csv(expected: str, actual: str, tol: float) -> list[str]:
 
 def dig(doc, path: str):
     for key in path.split("."):
-        doc = doc[key]
+        doc = doc[int(key)] if isinstance(doc, list) else doc[key]
     return doc
+
+
+def with_args(folder: Path, case: dict) -> list[str]:
+    """`--with SYMBOL=FILE.csv` for each entry of `others`."""
+    args = []
+    for sym, f in case.get("others", {}).items():
+        args += ["--with", f"{sym}={folder / f}"]
+    return args
 
 
 def run_case(glot: str, folder: Path, case: dict) -> list[str]:
@@ -100,12 +111,13 @@ def run_case(glot: str, folder: Path, case: dict) -> list[str]:
     data = str(folder / case["data"])
     expected = (folder / case["expected"]).read_text(encoding="utf-8")
     if case["kind"] == "run":
-        p = subprocess.run([glot, "run", prog, "--data", data], capture_output=True, text=True)
+        p = subprocess.run([glot, "run", prog, "--data", data] + with_args(folder, case),
+                           capture_output=True, text=True)
         if p.returncode:
             return [f"run failed: {p.stderr.strip()[:200]}"]
         return compare_csv(expected, p.stdout, case.get("tolerance", 1e-9))
     opts = case.get("options", {})
-    args = [glot, "backtest", prog, "--data", data, "--at", "0"]
+    args = [glot, "backtest", prog, "--data", data, "--at", "0"] + with_args(folder, case)
     if opts.get("costs") == "none":
         args.append("--no-costs")
     if "inSamplePct" in opts:
@@ -118,7 +130,7 @@ def run_case(glot: str, folder: Path, case: dict) -> list[str]:
     for path, want in json.loads(expected).items():
         try:
             got = dig(report, path)
-        except (KeyError, TypeError):
+        except (KeyError, TypeError, IndexError, ValueError):
             problems.append(f"{path}: missing")
             continue
         if got != want:
