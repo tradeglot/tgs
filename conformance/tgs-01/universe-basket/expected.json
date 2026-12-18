@@ -1,0 +1,17 @@
+{
+  "schema": "glot-report/1.0",
+  "costs.included": false,
+  "segments.inSample.trades": 0,
+  "segments.outOfSample.trades": 2,
+  "segments.full.trades": 2,
+  "segments.full.netProfit": {
+    "amount": "50.00",
+    "currency": "USD"
+  },
+  "segments.full.grossProfit": {
+    "amount": "50.00",
+    "currency": "USD"
+  },
+  "segments.full.winRate": 0.5,
+  "warnings.0.code": "GLT-R1008"
+}
