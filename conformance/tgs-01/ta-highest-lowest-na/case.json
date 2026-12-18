@@ -1,0 +1,10 @@
+{
+  "id": "tgs-01/ta-highest-lowest-na",
+  "standard": "TGS-1",
+  "kind": "run",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "expected": "expected.csv",
+  "tolerance": 1e-09,
+  "why": "Decision 2.11, rule [na: W] of ta.md §0.4: a window that holds an `na` gives `na`. Bar 3's value is made `na` (`x`), so every window of 3 that contains bar 3 (bars 3, 4, 5) gives `na`; bar 2 (5, 7, 7) gives highest 7 (a tie) and lowest 5; bar 6 (9, 4, 4) gives 9 and 4; bar 7 is a flat window (4, 4, 4) and gives 4 for both. `highest_flat` reads `close` with no `na`: 7, 7, 9, 9, 9, 4. TA-Lib MAX and MIN give the same values on the series without `na`; TA-Lib defines no `na` input, and with NaN in the window its running maximum returns 7, 7, 9 on bars 3 to 5 (it skips or mis-tracks the NaN), so it is not a reference for this rule. Pine skipping `na` is not checked here (needs TradingView); `compat.pine` covers it."
+}

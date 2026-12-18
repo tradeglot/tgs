@@ -1,0 +1,10 @@
+{
+  "id": "tgs-01/ta-stochrsi-talib",
+  "standard": "TGS-1",
+  "kind": "run",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "expected": "expected.csv",
+  "tolerance": 1e-09,
+  "why": "Decision 2.19, ta.md §3 `ta.stochrsi`: r = rsi(close, 5), fast = stoch(r, r, r, 5), k = sma(fast, k_smooth), d = sma(k, d_smooth). RSI(5) first appears on bar 5 (bar 5: up moves 0.11 + 0.96 = 1.07, down 0.67 + 0.55 + 0.69 = 1.91, RSI = 100·1.07/2.98 = 35.906) and fast on bar 9 (window of RSI bars 5 to 9), so `fast` (k_smooth 1) starts on bar 9 with 44.830, `k3` on bar 11 and `d3` on bar 13. TA-Lib STOCHRSI(5, fastk 5, fastd 3, SMA): its fastk equals `fast` value for value, and its fastd equals the Glot `k` with k_smooth 3, on every bar where both have a value; TA-Lib aligns fastk with fastd, so its fastk starts on bar 11, two bars later than Glot's (a warm-up alignment, not a value difference). Glot `d` (an SMA of k) has no TA-Lib output. Zero ranges of RSI would be `na` in Glot and 0 in TA-Lib (see ta-zero-denominators); this data has none."
+}

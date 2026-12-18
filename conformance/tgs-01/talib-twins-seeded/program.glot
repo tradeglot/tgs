@@ -1,0 +1,13 @@
+glot 0.3
+
+indicator "TA-Lib twins: seeded differently"
+
+let m = ta.macd(close, 3, 6, 4)
+let d = ta.dmi(5, 5)
+plot(m.line, "macd_line")
+plot(m.signal, "macd_signal")
+plot(m.hist, "macd_hist")
+plot(ta.atr(5), "atr5")
+plot(d.plus, "plus5")
+plot(d.minus, "minus5")
+plot(d.adx, "adx5")

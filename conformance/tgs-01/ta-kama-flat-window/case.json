@@ -1,0 +1,10 @@
+{
+  "id": "tgs-01/ta-kama-flat-window",
+  "standard": "TGS-1",
+  "kind": "run",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "expected": "expected.csv",
+  "tolerance": 1e-09,
+  "why": "ta.md §1 `ta.kama`: er = |src − src[len]| / Σ|Δsrc| and a zero denominator gives er = 0. close = 10, 11, 12, 13, 14, 14, 14, 14, 14, 15 with len 3, fast 2, slow 30 (fastSC 2/3, slowSC 2/31). Seed kama₂ = 12. Bar 3: er = 3/3 = 1, sc = (2/3)² = 0.4444, kama = 12 + 0.4444·1 = 12.4444. Bar 4: er 1, kama = 12.4444 + 0.4444·1.5556 = 13.1358. Bar 5: er = 2/2 = 1, 13.5199. Bar 6: er = 1/1 = 1, 13.7333. Bar 7: the window of changes (bars 5 to 7) is flat, er = 0, sc = (2/31)² = 0.0041623, kama = 13.7333 + 0.0041623·0.2667 = 13.7344. Bar 8: er 0, 13.7355. Bar 9: er = 1/1 = 1, 13.7355 + 0.4444·1.2645 = 14.2975. TA-Lib KAMA uses er = 1 when the sum of changes is 0, so it gives 13.8518 on bar 7, 13.9177 on bar 8 and 14.3987 on bar 9; this is a real formula difference, and Glot's er = 0 is the choice written in ta.md (no movement means no trend)."
+}

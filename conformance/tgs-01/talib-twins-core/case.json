@@ -1,0 +1,10 @@
+{
+  "id": "tgs-01/talib-twins-core",
+  "standard": "TGS-1",
+  "kind": "run",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "expected": "expected.csv",
+  "tolerance": 1e-09,
+  "why": "Functions whose Glot formula is the TA-Lib formula, on 40 synthetic bars (not market data). Each expected value follows the formula in ta.md (SMA, EMA with SMA seed, WMA, RSI with Wilder smoothing and SMA seed, Bollinger with population deviation, CCI, Williams %R, MFI, fast %K, true range, highest, lowest, Parabolic SAR as written in ta.md §2), computed from the spec text, not from an engine. Spot checks: SMA(5) on bar 4 = (100.53 + 100.64 + 99.97 + 99.42 + 100.38)/5 = 100.188; RSI(5) on bar 5 = 100·1.07/(1.07 + 1.91) = 35.906; TR on bar 1 = max(101.37 − 99.63, |101.37 − 100.53|, |99.63 − 100.53|) = 1.74; SAR starts up on bar 1 (close rose) at low₀ 98.99 and reverses on bar 2 (99.0376 > low 98.73) to the extreme 101.37. Compared with TA-Lib 0.8.4 SMA, EMA, WMA, RSI, BBANDS, CCI, WILLR, MFI, STOCHF fastk, TRANGE, MAX, MIN and SAR: every value equal within 1e-9 on every bar where both have one; the only difference is that TA-Lib STOCHF starts fastk two bars later (aligned with its fastd)."
+}

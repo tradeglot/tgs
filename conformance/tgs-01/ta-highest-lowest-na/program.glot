@@ -1,0 +1,9 @@
+glot 0.3
+
+indicator "highest and lowest with na"
+
+let x = bar_index == 3 ? na : close
+plot(x, "x")
+plot(ta.highest(x, 3), "highest3")
+plot(ta.lowest(x, 3), "lowest3")
+plot(ta.highest(close, 3), "highest_flat")

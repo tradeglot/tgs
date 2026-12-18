@@ -1,0 +1,10 @@
+{
+  "id": "tgs-01/ta-highestbars-ties",
+  "standard": "TGS-1",
+  "kind": "run",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "expected": "expected.csv",
+  "tolerance": 1e-09,
+  "why": "Decision 2.10, ta.md §8 `ta.highestbars`: `k` counts bars back from the current bar (0 = current), and on equal values the bar closest to the current bar wins. `close` = 3, 5, 5, 2, 5, 1, 1, 1 with len 3: bar 2 (3, 5, 5) ties at bars 1 and 2, nearest is bar 2, k = 0; bar 3 (5, 5, 2) nearest 5 is bar 2, k = 1; bar 4 (5, 2, 5) k = 0; bar 5 (2, 5, 1) k = 1; bar 6 (5, 1, 1) k = 2; bar 7 flat (1, 1, 1) k = 0. `lowestbars(open, 3)` on 3, 1, 1, 4, 1, 6, 6, 6 is the mirror image and gives the same k. Glot returns non-negative k (Pine returns −k; `compat.pine` flips the sign). TA-Lib MAXINDEX and MININDEX (bar index converted to k = t − index) give exactly these values, ties included, so the Glot tie rule matches TA-Lib."
+}

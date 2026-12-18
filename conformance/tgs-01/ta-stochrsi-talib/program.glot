@@ -1,0 +1,9 @@
+glot 0.3
+
+indicator "stochrsi against TA-Lib"
+
+let f = ta.stochrsi(close, 5, 5, 1, 1)
+let s = ta.stochrsi(close, 5, 5, 3, 3)
+plot(f.k, "fast")
+plot(s.k, "k3")
+plot(s.d, "d3")

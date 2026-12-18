@@ -1,0 +1,10 @@
+{
+  "id": "tgs-01/ta-pivot-ties",
+  "standard": "TGS-1",
+  "kind": "run",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "expected": "expected.csv",
+  "tolerance": 1e-09,
+  "why": "Decision 2.3, ta.md §6 `ta.pivothigh`: candidate p = t − right is a pivot when it is strictly greater than the `left` bars before it and greater than or equal to the `right` bars after it, so in a run of equal highs only the oldest bar can be a pivot. high = 1, 3, 3, 2, 5, 5, 5, 2, 6, 6. (1, 1): bar 1 (3 > 1, 3 ≥ 3) shows 3 on bar 2; bar 2 fails the left rule (3 > 3 is false); bar 4 (5 > 2, 5 ≥ 5) shows 5 on bar 5; bars 5 and 6 fail the left rule; bar 8 (6 > 2, 6 ≥ 6) shows 6 on bar 9. (2, 2): only bar 4 passes (5 > 2, 5 > 3; 5 ≥ 5, 5 ≥ 5), shown on bar 6. `pivotlow(10 − high, 1, 1)` mirrors (1, 1): 7, 5, 4 on bars 2, 5, 9. TA-Lib has no pivot function; this case pins the Glot rule, and whether Pine treats ties the same way still needs TradingView."
+}

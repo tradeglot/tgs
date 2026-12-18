@@ -1,0 +1,10 @@
+{
+  "id": "tgs-01/ta-hma-rounding",
+  "standard": "TGS-1",
+  "kind": "run",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "expected": "expected.csv",
+  "tolerance": 1e-09,
+  "why": "Decision 2.18, ta.md §1 `ta.hma`: h = floor(len/2), s = round(sqrt(len)) half up, hma = wma(2·wma(src, h) − wma(src, len), s), warm-up len − 1 + s − 1. len 4: h 2, s 2; bar 3 raw = 2·(11 + 2·14)/3 − (10 + 2·12 + 3·11 + 4·14)/10 = 26 − 12.3 = 13.7, bar 4 raw = 2·(14 + 2·13)/3 − (12 + 22 + 42 + 52)/10 = 13.8667, hma = (13.7 + 2·13.8667)/3 = 13.8111. len 5: h = floor(2.5) = 2, s = round(2.236) = 2, first value on bar 5. len 7: h 3, s = round(2.6458) = 3 (floor would give 2), so the first value is on bar 8, not bar 7; this column is where the rounding rule shows. TA-Lib has no HMA; the case pins the Glot rule as written."
+}
