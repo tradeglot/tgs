@@ -1,0 +1,9 @@
+glot 0.3
+
+indicator "zero denominators"
+
+plot(ta.cci(hlc3, 3), "cci3")
+plot(ta.stoch(close, high, low, 3), "stoch3")
+plot(ta.wpr(3), "wpr3")
+plot(ta.mfi(hlc3, 3), "mfi3")
+plot(ta.rsi(close, 3), "rsi3")

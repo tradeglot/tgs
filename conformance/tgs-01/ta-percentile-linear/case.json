@@ -1,0 +1,10 @@
+{
+  "id": "tgs-01/ta-percentile-linear",
+  "standard": "TGS-1",
+  "kind": "run",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "expected": "expected.csv",
+  "tolerance": 1e-09,
+  "why": "Decision 2.16, ta.md §7 `ta.percentile_linear_interpolation`: sort the window, pos = p/100·(len − 1), interpolate between ranks floor(pos) and floor(pos) + 1, the variant that includes both ends (Hyndman and Fan type 7, Excel PERCENTILE.INC, NumPy `linear`). Bar 4 window 15, 20, 35, 40, 50: p 0 gives 15; p 25 gives pos 1, 20; p 40 gives pos 1.6, 20 + 0.6·15 = 29; p 90 gives pos 3.6, 40 + 0.6·10 = 46; p 100 gives 50. Bar 5 window sorted 20, 35, 40, 50, 50: 20, 35, 35 + 0.6·5 = 38, 50, 50. Bars 6 and 7 (10, 35, 40, 50, 50 sorted): 10, 35, 38, 50, 50. `percentile_nearest_rank` with p 40: rank ceil(2) = 2, so 20, then 35, 35, 35. NumPy `percentile(..., method='linear')` gives the same values on every bar. Whether Pine uses this variant still needs TradingView."
+}

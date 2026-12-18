@@ -1,0 +1,10 @@
+{
+  "id": "tgs-01/talib-twins-seeded",
+  "standard": "TGS-1",
+  "kind": "run",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "expected": "expected.csv",
+  "tolerance": 1e-09,
+  "why": "Functions TA-Lib computes with the same recursion but a different seed, on the same 40 synthetic bars. Expected values follow ta.md: MACD(3, 6, 4) line = EMA(3) − EMA(6), each EMA seeded with the SMA of its own first len values (line from bar 5), signal = EMA(4) of the line (from bar 8); ATR(5) = RMA of TR with TR on bar 0 = high − low, seeded on bar 4 with the mean of TR on bars 0 to 4; DMI(5, 5) uses TR and DM from bar 1 with RMA seeded by an SMA, so +DI and −DI start on bar 5 and ADX on bar 9. Comparison with TA-Lib 0.8.4: MACD differs because TA-Lib seeds the fast EMA on the slow EMA's first bar and starts all three outputs on bar 8 (difference 0.0106 in the line on bar 8, 2.6e-6 on bar 20, 4.9e-12 on bar 39); ATR differs because TA-Lib drops bar 0 and seeds on bar 5 (−0.055 on bar 5, −2.8e-5 on bar 39); +DI, −DI and ADX differ because TA-Lib seeds Wilder's running sum with the first len − 1 values and then takes one Wilder step, which changes the DI ratio (−0.30 on bar 5, −7.3e-4 on bar 39 for +DI). All three differences are seed differences that shrink geometrically; none is a formula mismatch. ta.md documents the ATR seed; the MACD fast-EMA seed and the DMI seed are not documented there yet."
+}

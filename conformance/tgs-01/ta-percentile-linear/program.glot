@@ -1,0 +1,10 @@
+glot 0.3
+
+indicator "percentile linear interpolation"
+
+plot(ta.percentile_linear_interpolation(close, 5, 0), "p0")
+plot(ta.percentile_linear_interpolation(close, 5, 25), "p25")
+plot(ta.percentile_linear_interpolation(close, 5, 40), "p40")
+plot(ta.percentile_linear_interpolation(close, 5, 90), "p90")
+plot(ta.percentile_linear_interpolation(close, 5, 100), "p100")
+plot(ta.percentile_nearest_rank(close, 5, 40), "nr40")

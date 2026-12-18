@@ -1,0 +1,10 @@
+{
+  "id": "tgs-01/ta-iii-zero-range",
+  "standard": "TGS-1",
+  "kind": "run",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "expected": "expected.csv",
+  "tolerance": 1e-09,
+  "why": "Decision 2.13, ta.md §5 `ta.iii`: t = (2·close − high − low) / ((high − low)·volume), a zero denominator gives t = 0, and iii accumulates t. Bar 0: (22 − 22) / (2·100) = 0. Bar 1: (24 − 22) / 200 = 0.01, total 0.01. Bar 2: high = low, so t = 0, total 0.01. Bar 3: volume 0, t = 0, total 0.01. Bar 4: (22 − 24) / (2·50) = −0.02, total −0.01. Bar 5: (26 − 24) / (4·40) = 0.0125, total 0.0025. TA-Lib has no III; the case pins the Glot replacement value, which is a Glot choice (a plain division would give `na` forever after)."
+}

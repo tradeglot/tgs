@@ -1,0 +1,9 @@
+glot 0.3
+
+indicator "TA-Lib twins: layered averages"
+
+plot(ta.dema(close, 4), "dema4")
+plot(ta.tema(close, 4), "tema4")
+plot(ta.t3(close, 3, 0.7), "t3")
+plot(ta.kama(close, 5, 2, 30), "kama5")
+plot(ta.trix(close, 4), "trix4")

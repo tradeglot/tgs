@@ -1,0 +1,20 @@
+glot 0.3
+
+indicator "TA-Lib twins: core"
+
+let b = ta.bb(close, 5, 2.0)
+plot(ta.sma(close, 5), "sma5")
+plot(ta.ema(close, 5), "ema5")
+plot(ta.wma(close, 5), "wma5")
+plot(ta.rsi(close, 5), "rsi5")
+plot(b.basis, "bb_basis")
+plot(b.upper, "bb_upper")
+plot(b.lower, "bb_lower")
+plot(ta.cci(hlc3, 5), "cci5")
+plot(ta.wpr(5), "wpr5")
+plot(ta.mfi(hlc3, 5), "mfi5")
+plot(ta.stoch(close, high, low, 5), "stoch5")
+plot(ta.tr(handle_na = false), "tr")
+plot(ta.highest(high, 5), "max5")
+plot(ta.lowest(low, 5), "min5")
+plot(ta.sar(0.02, 0.02, 0.2), "sar")

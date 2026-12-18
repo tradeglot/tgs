@@ -1,0 +1,5 @@
+glot 0.3
+
+indicator "iii zero range"
+
+plot(ta.iii(), "iii")

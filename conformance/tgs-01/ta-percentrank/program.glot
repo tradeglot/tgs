@@ -1,0 +1,5 @@
+glot 0.3
+
+indicator "percentrank"
+
+plot(ta.percentrank(close, 3), "pr3")

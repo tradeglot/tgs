@@ -1,0 +1,6 @@
+glot 0.3
+
+indicator "highestbars and lowestbars ties"
+
+plot(ta.highestbars(close, 3), "hb3")
+plot(ta.lowestbars(open, 3), "lb3")

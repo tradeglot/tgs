@@ -1,0 +1,7 @@
+glot 0.3
+
+indicator "hma rounding"
+
+plot(ta.hma(close, 4), "hma4")
+plot(ta.hma(close, 5), "hma5")
+plot(ta.hma(close, 7), "hma7")

@@ -1,0 +1,10 @@
+{
+  "id": "tgs-01/talib-twins-layered",
+  "standard": "TGS-1",
+  "kind": "run",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "expected": "expected.csv",
+  "tolerance": 1e-09,
+  "why": "Layered averages whose Glot formula matches TA-Lib, on the same 40 synthetic bars: DEMA(4) and TEMA(4) with every EMA layer seeded by the SMA of its first 4 valid inputs (first values on bars 6 and 9), T3(3, 0.7) with six EMA layers (first value on bar 12) and coefficients c1 = −0.343, c2 = 2.499, c3 = −6.069, c4 = 4.913, KAMA(5, 2, 30) seeded with the close of bar 4 (bar 5: er = |99.69 − 100.53| / (0.11 + 0.67 + 0.55 + 0.96 + 0.69) = 0.2819, sc = (0.2819·(2/3 − 2/31) + 2/31)² = 0.05489, kama = 100.38 + 0.05489·(99.69 − 100.38) = 100.342), TRIX(4) = 100·(e3 − e3[1])/e3[1] (first value on bar 10). Compared with TA-Lib 0.8.4 DEMA, TEMA, T3, KAMA and TRIX: every value equal within 1e-9 on every bar, warm-up included. One TA-Lib difference exists that this data does not reach: on a flat window KAMA uses er = 0 in Glot and er = 1 in TA-Lib (case ta-kama-flat-window)."
+}

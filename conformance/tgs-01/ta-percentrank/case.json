@@ -1,0 +1,10 @@
+{
+  "id": "tgs-01/ta-percentrank",
+  "standard": "TGS-1",
+  "kind": "run",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "expected": "expected.csv",
+  "tolerance": 1e-09,
+  "why": "Decision 2.17, ta.md §7 `ta.percentrank`: 100 · (number of the `len` previous bars, the current bar excluded, whose value is ≤ the current value) / len, warm-up `len`. close = 3, 1, 3, 2, 3, 3, 0, 3 with len 3: bar 3 (2 against 3, 1, 3) counts 1, 33.333; bar 4 (3 against 1, 3, 2) counts 3, 100; bar 5 (3 against 3, 2, 3, ties count) 100; bar 6 (0 against 2, 3, 3) 0; bar 7 (3 against 3, 3, 0) 100. TA-Lib has no percent rank. The window and the ≤ comparison follow the Pine reference description (the percentage of previous values that are less than or equal to the current value); a numeric check on TradingView is still open."
+}
