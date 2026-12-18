@@ -1,0 +1,9 @@
+{
+  "id": "tgs-01/each-without-universe",
+  "standard": "TGS-1",
+  "kind": "check",
+  "program": "program.glot",
+  "expectFailure": true,
+  "expectCode": "GLT-E0706",
+  "why": "Spec §9.7 (glot-spec decisions.md item 1.79): `each s in universe` in a program whose declaration has no `universe = [...]` is GLT-E0706."
+}

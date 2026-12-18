@@ -1,0 +1,7 @@
+glot 0.3
+
+indicator "Array index out of range"
+
+let a = array<float>()
+a.push(1.0)
+plot(a[3], "x")

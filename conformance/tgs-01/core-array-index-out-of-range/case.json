@@ -1,0 +1,10 @@
+{
+  "id": "tgs-01/core-array-index-out-of-range",
+  "standard": "TGS-1",
+  "kind": "run",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "expectFailure": true,
+  "expectCode": "GLT-E0213",
+  "why": "core.md §7: `a[i]` with i outside [0, size) is run-time error GLT-E0213 (a negative index does not count from the end either). The array holds one element, so a[3] stops the run on bar 0 with GLT-E0213 instead of giving na."
+}

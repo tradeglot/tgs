@@ -1,0 +1,8 @@
+glot 0.3
+
+strategy "u" (fill = pine, account = netting)
+
+each s in universe {
+    let e = ta.ema(close, 3)
+}
+plot(close, "c")
