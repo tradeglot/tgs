@@ -1,0 +1,7 @@
+glot 0.3
+
+indicator "Plot in a branch"
+
+if close > open {
+    plot(close, "c")
+}

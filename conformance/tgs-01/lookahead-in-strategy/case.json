@@ -1,0 +1,9 @@
+{
+  "id": "tgs-01/lookahead-in-strategy",
+  "standard": "TGS-1",
+  "kind": "check",
+  "program": "program.glot",
+  "expectFailure": true,
+  "expectCode": "GLT-E0101",
+  "why": "Spec §9.1: `lookahead = on` is allowed only in an `indicator`; in a `strategy` it is GLT-E0101."
+}

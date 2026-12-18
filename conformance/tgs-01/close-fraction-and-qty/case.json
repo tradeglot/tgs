@@ -1,0 +1,9 @@
+{
+  "id": "tgs-01/close-fraction-and-qty",
+  "standard": "TGS-1",
+  "kind": "check",
+  "program": "program.glot",
+  "expectFailure": true,
+  "expectCode": "GLT-E0316",
+  "why": "data-and-trading.md §4.14: `trade.close` takes either `fraction` or `qty`, not both; both is GLT-E0316."
+}

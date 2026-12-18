@@ -1,0 +1,6 @@
+glot 0.3
+
+indicator "Stateful call after and"
+
+let up = close > open and ta.sma(close, 3) > open
+plot(up ? 1 : 0, "x")

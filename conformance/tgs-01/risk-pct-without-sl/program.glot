@@ -1,0 +1,7 @@
+glot 0.3
+
+strategy "u" (fill = pine, account = netting)
+
+if close > open {
+    trade.buy(size = risk_pct(1%), reason = "up")
+}

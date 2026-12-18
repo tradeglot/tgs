@@ -1,0 +1,9 @@
+{
+  "id": "tgs-01/stateful-call-in-branch",
+  "standard": "TGS-1",
+  "kind": "check",
+  "program": "program.glot",
+  "expectFailure": true,
+  "expectCode": "GLT-E0201",
+  "why": "Spec §7.1: calling a stateful function (here `ta.sma`) inside an `if` branch leaves gaps in its history, so it is compile error GLT-E0201 (Pine only warns). Fix: compute it outside the branch."
+}

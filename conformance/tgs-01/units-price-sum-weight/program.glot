@@ -1,0 +1,5 @@
+glot 0.3
+
+indicator "Price sum divided by the wrong weight"
+
+plot((high + low) / 3, "c")

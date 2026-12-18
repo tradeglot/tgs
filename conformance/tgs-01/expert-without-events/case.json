@@ -1,0 +1,9 @@
+{
+  "id": "tgs-01/expert-without-events",
+  "standard": "TGS-1",
+  "kind": "check",
+  "program": "program.glot",
+  "expectFailure": true,
+  "expectCode": "GLT-E0704",
+  "why": "data-and-trading.md §9.1: an `expert` runs only through its `on_*` blocks; with none it has nothing to run, GLT-E0704."
+}

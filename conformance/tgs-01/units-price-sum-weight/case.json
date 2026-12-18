@@ -1,0 +1,9 @@
+{
+  "id": "tgs-01/units-price-sum-weight",
+  "standard": "TGS-1",
+  "kind": "check",
+  "program": "program.glot",
+  "expectFailure": true,
+  "expectCode": "GLT-E0801",
+  "why": "core.md §1.2, price sums (glot-spec decisions.md item 1.73): `high + low` is a price sum of weight 2; its only allowed use is division by 2 (or multiplication by 0.5). Dividing by 3 does not divide it back, so the checker reports GLT-E0801."
+}

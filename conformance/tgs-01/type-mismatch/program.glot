@@ -1,0 +1,6 @@
+glot 0.3
+
+indicator "String into an int"
+
+let n: int = "ten"
+plot(close, "c")

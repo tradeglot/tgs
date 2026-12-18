@@ -1,0 +1,6 @@
+glot 0.3
+
+strategy "u" (fill = pine, account = netting)
+
+let e = account.equity + 1.5
+plot(close, "c")

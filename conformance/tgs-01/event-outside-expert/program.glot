@@ -1,0 +1,8 @@
+glot 0.3
+
+indicator "Event block in an indicator"
+
+on_init {
+    log.info("start")
+}
+plot(close, "c")

@@ -1,0 +1,9 @@
+{
+  "id": "tgs-01/length-below-one",
+  "standard": "TGS-1",
+  "kind": "check",
+  "program": "program.glot",
+  "expectFailure": true,
+  "expectCode": "GLT-E0210",
+  "why": "error-codes.md: a length parameter known at compile time below 1 (or below the function's minimum) is GLT-E0210; `ta.sma(close, 0)` has length 0."
+}

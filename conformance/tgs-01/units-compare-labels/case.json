@@ -1,0 +1,9 @@
+{
+  "id": "tgs-01/units-compare-labels",
+  "standard": "TGS-1",
+  "kind": "check",
+  "program": "program.glot",
+  "expectFailure": true,
+  "expectCode": "GLT-E0802",
+  "why": "Spec §4.4 and core.md §1.6 (glot-spec decisions.md item 1.74): `close` is px and `ta.rsi` is a unitless number; comparing different labels, or a labeled value with an unlabeled variable, is GLT-E0802. Only a literal takes the other side's label."
+}

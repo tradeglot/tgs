@@ -1,0 +1,9 @@
+{
+  "id": "tgs-01/unknown-name-suggestion",
+  "standard": "TGS-1",
+  "kind": "check",
+  "program": "program.glot",
+  "expectFailure": true,
+  "expectCode": "GLT-E0002",
+  "why": "Spec §14 and error-codes.md (glot-spec decisions.md item 1.77): `ta.emaa` is an unknown module member, GLT-E0002. The message names the nearest known name within edit distance 2 (`ema`, one deletion away); only the code is compared here."
+}

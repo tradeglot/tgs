@@ -1,0 +1,9 @@
+{
+  "id": "tgs-01/risk-pct-without-sl",
+  "standard": "TGS-1",
+  "kind": "check",
+  "program": "program.glot",
+  "expectFailure": true,
+  "expectCode": "GLT-E0301",
+  "why": "Spec §9.3 and data-and-trading.md §4.2: `risk_pct(x)` is the share of equity lost if the SL is hit, so it needs `sl`; without it the checker reports GLT-E0301."
+}

@@ -1,0 +1,9 @@
+{
+  "id": "tgs-01/duplicate-event-block",
+  "standard": "TGS-1",
+  "kind": "check",
+  "program": "program.glot",
+  "expectFailure": true,
+  "expectCode": "GLT-E0703",
+  "why": "data-and-trading.md §9.1: each event has at most one block (except `on_bar(tf)` per timeframe and up to 4 `on_timer` periods). A second `on_init` is GLT-E0703."
+}

@@ -1,0 +1,9 @@
+{
+  "id": "tgs-01/stateful-call-after-and",
+  "standard": "TGS-1",
+  "kind": "check",
+  "program": "program.glot",
+  "expectFailure": true,
+  "expectCode": "GLT-E0201",
+  "why": "Spec §7.1 and core.md §1.6 (glot-spec decisions.md item 1.20): `and` short-circuits, so its right side is a conditional path like an `if` branch. `ta.sma` there is GLT-E0201."
+}
