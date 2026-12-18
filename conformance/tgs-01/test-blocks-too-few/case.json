@@ -1,0 +1,12 @@
+{
+  "id": "tgs-01/test-blocks-too-few",
+  "standard": "TGS-1",
+  "kind": "check",
+  "program": "program.glot",
+  "options": {
+    "marketplace": true
+  },
+  "expectFailure": true,
+  "expectCode": "GLT-E1001",
+  "why": "Spec §16 and ml-and-testing.md §4.8: a marketplace product needs at least 3 `test` blocks. Two passing tests are not enough: GLT-E1001."
+}

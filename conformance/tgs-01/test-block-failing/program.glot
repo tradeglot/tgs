@@ -1,0 +1,24 @@
+glot 0.3
+
+strategy "Tested" (fill = pine, account = netting)
+
+let fast = ta.sma(close, 2)
+let slow = ta.sma(close, 3)
+if fast crosses_over slow and position.size == 0 {
+    trade.buy(size = equity_pct(10%), sl = dist.price(1), id = "L", reason = "cross_up")
+}
+
+test "true division of integers" {
+    expect_eq(7 / 2, 3.5)
+}
+
+test "remainder sign follows the dividend" {
+    expect_eq(-7 % 3, 2)
+}
+
+test "integer division by zero is an error" {
+    expect_error("GLT-E0214", || {
+        let z = 0
+        let q = 1 / z
+    })
+}

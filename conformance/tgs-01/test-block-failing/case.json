@@ -1,0 +1,12 @@
+{
+  "id": "tgs-01/test-block-failing",
+  "standard": "TGS-1",
+  "kind": "check",
+  "program": "program.glot",
+  "options": {
+    "marketplace": true
+  },
+  "expectFailure": true,
+  "expectCode": "GLT-E1001",
+  "why": "Spec §16 and ml-and-testing.md §4.8: every test of a marketplace product must pass, otherwise GLT-E1001. The second test expects -7 % 3 == 2, but `%` on ints takes the sign of the dividend (core.md §1.2), so -7 % 3 = -1 and the test fails (2 would be `math.mod(-7, 3)`, which takes the sign of the divisor)."
+}
