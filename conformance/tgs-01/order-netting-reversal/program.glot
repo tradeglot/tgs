@@ -1,0 +1,10 @@
+glot 0.3
+
+strategy "Reversal" (fill = pine, account = netting)
+
+if bar_index == 0 {
+    trade.buy(size = lots(1), id = "L", reason = "long")
+}
+if bar_index == 1 {
+    trade.sell(size = lots(3), id = "S", reason = "reverse")
+}

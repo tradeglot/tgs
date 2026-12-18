@@ -1,0 +1,12 @@
+{
+  "id": "tgs-01/order-expiry-pine",
+  "standard": "TGS-1",
+  "kind": "backtest",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "options": {
+    "costs": "none"
+  },
+  "expected": "expected.json",
+  "why": "data-and-trading.md §4.8 and §4.17 (Expiry): with `fill = pine` an order takes part in a bar only if its expiry is at or after the bar's `time_close`; otherwise it expires before the bar's path is walked. H1 bars from 00:00 UTC on 2023-11-14 (1,699,920,000,000). Bar 0 places two buy limits at 9.5 on the hedging account. A expires at until(time + 2h) = 02:00, exactly bar 1's time_close, so it takes part in bar 1. B expires 30m after it is placed, at 00:30 or 01:30 whichever moment of bar 0 counts as the placement, before 02:00 either way, so it expires before bar 1. Bar 1 (open 10, high 10.2, low 9.4) goes to the high first (0.2 against 0.6), then down through 9.5: A fills at its level, 9.5, at bar 1's time. The end of data closes it at the last close, 10: +0.50. B never fills."
+}

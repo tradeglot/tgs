@@ -1,0 +1,10 @@
+{
+  "segments.full.trades": 1,
+  "segments.full.netProfit": {
+    "amount": "0.50",
+    "currency": "USD"
+  },
+  "trades.0.id": "A",
+  "trades.0.entry_price": "9.50",
+  "trades.0.entry_time": 1699923600000
+}

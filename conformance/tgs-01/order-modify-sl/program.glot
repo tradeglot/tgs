@@ -1,0 +1,10 @@
+glot 0.3
+
+strategy "Modify" (fill = pine, account = netting)
+
+if bar_index == 0 {
+    trade.buy(size = lots(1), sl = dist.price(3), id = "L", reason = "probe")
+}
+if bar_index == 1 {
+    trade.modify("L", sl = level(9.5))
+}

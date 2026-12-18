@@ -1,0 +1,13 @@
+{
+  "id": "tgs-01/dist-pips-and-points",
+  "standard": "TGS-1",
+  "kind": "backtest",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "options": {
+    "costs": "none",
+    "pip": "0.1"
+  },
+  "expected": "expected.json",
+  "why": "data-and-trading.md §7.1 and §7.5: `dist.pips(n)` is n × pip and `dist.points(n)` is n × point (the tick size). The symbol's pip is 0.1 (option `pip`) and the point the default 0.01 (glot-spec decisions.md item 1.108). The buy fills at bar 1's open, 10: SL = 10 - 5 × 0.1 = 9.5, TP = 10 + 30 × 0.01 = 10.3. Bar 1 (high 10.5, low 9.6) goes to the low first (0.4 against 0.5), which stays above 9.5, then up through 10.3: TP at 10.3, +0.30."
+}
