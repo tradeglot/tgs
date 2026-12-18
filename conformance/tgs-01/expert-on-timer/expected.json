@@ -1,0 +1,14 @@
+{
+  "schema": "glot-report/1.0",
+  "trials": 1,
+  "costs.included": false,
+  "segments.full.trades": 2,
+  "segments.full.netProfit": {
+    "amount": "5.25",
+    "currency": "USD"
+  },
+  "segments.full.grossLoss": {
+    "amount": "0.00",
+    "currency": "USD"
+  }
+}

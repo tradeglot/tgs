@@ -1,0 +1,10 @@
+{
+  "id": "tgs-01/class-methods",
+  "standard": "TGS-1",
+  "kind": "run",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "expected": "expected.csv",
+  "tolerance": 1e-09,
+  "why": "Class methods (decision 1.67): `Band.around(10.0)` is an associated function (no `self`) and returns `Band { mid: 10.0 }` with the field default width 1.0; `var b` keeps that one instance. `b.widen(0.5)` changes the object through `self` every bar, so width is 1.5, 2.0, 2.5, 3.0 and `upper` = 10 + width = 11.5, 12, 12.5, 13. `avg` is a stateful method (`ta.sma(close, 2)`), and its state belongs to the call site, not the object: `avg_a` and `avg_b` are two call sites on the same object, each with its own SMA(2) of closes 10, 12, 11, 15: na, 11, 11.5, 13. (State kept per object would see each close twice per bar and give the close itself from bar 1.)"
+}

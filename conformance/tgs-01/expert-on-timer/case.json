@@ -1,0 +1,13 @@
+{
+  "id": "tgs-01/expert-on-timer",
+  "standard": "TGS-1",
+  "kind": "backtest",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "options": {
+    "costs": "none",
+    "inSamplePct": 50
+  },
+  "expected": "expected.json",
+  "why": "Timers (decision 1.64): an expert's data points are bar closes, and `on_timer(every = 1h)` fires at epoch-aligned moments (T mod 1h = 0, UTC) after `on_init`, which runs at the first close. M15 bars start at 22:00 UTC with opens 10, 11, ..., 17 and closes open + 0.25; experts fill like MT5 (market orders at the next bar's open, 1 lot = 1 unit). Bar 0 (closes 22:15) is flat and buys; the buy fills at bar 1's open, 11. The first due moment is 23:00, the close of bar 3: at the same moment `on_bar` runs before `on_timer` (priority table §9.3), and the timer closes the position at bar 4's open, 14: +3. Bar 4 (closes 23:15) is flat again and buys at bar 5's open, 15. The next due moment, 00:00, is bar 7's close; the close it asks for has no next bar, so the end of data closes the position at the last close, 17.25: +2.25. Two trades, net 3 + 2.25 = 5.25, no loss. Without the timer there would be one trade (11 to 17.25). Only the paths in expected.json are compared; `segments.full` covers the whole run, so the split does not matter."
+}
