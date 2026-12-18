@@ -1,0 +1,14 @@
+glot 0.3
+
+indicator "Map shorthand"
+
+let m = map<string, float>()
+m["a"] = 1.0
+m["b"] = 2.0
+m["a"] = close
+let ks = m.keys()
+plot(m["a"], "read_a")
+plot(m["b"] + m["a"], "sum")
+plot(m.size(), "size")
+plot(ks[0] == "a" ? 1 : 0, "first_key_a")
+plot(m.get("z") ?? -1.0, "get_missing")

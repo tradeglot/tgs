@@ -1,0 +1,10 @@
+{
+  "id": "tgs-01/order-limit-without-price",
+  "standard": "TGS-1",
+  "kind": "check",
+  "program": "program.glot",
+  "expectFailure": true,
+  "expectCode": "GLT-E0312",
+  "expectLocation": "6:5",
+  "why": "data-and-trading.md §4.2 and glot-spec decisions.md item 1.110: a pending order with a literal `type = limit` and no `price` is compile error GLT-E0312. Item 1.105: for something missing the diagnostic points at the call, which starts at line 6, column 5 (`trade.buy` after four spaces)."
+}

@@ -1,0 +1,10 @@
+{
+  "id": "tgs-01/core-array-index-na",
+  "standard": "TGS-1",
+  "kind": "run",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "expectFailure": true,
+  "expectCode": "GLT-E0213",
+  "why": "core.md §1.7 and §7.2, glot-spec decisions.md item 1.111: an array index that is na is run-time error GLT-E0213 (out of range); unlike a history index it does not give na. The array holds one element; i is 0 on bar 0 (a[0] = 1 is fine) and na on bar 1, where the run stops with GLT-E0213."
+}

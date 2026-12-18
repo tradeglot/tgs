@@ -1,0 +1,13 @@
+glot 0.3
+
+strategy "Volume limit per side" (fill = pine, account = netting)
+
+if bar_index == 0 {
+    trade.buy(size = lots(1), type = limit, price = 5.0, id = "P", reason = "pending")
+}
+if bar_index == 1 {
+    trade.buy(size = lots(1), id = "B", reason = "same_side")
+}
+if bar_index == 2 {
+    trade.sell(size = lots(1), id = "S", reason = "other_side")
+}

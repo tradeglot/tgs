@@ -1,0 +1,13 @@
+{
+  "id": "tgs-01/order-oversize-split",
+  "standard": "TGS-1",
+  "kind": "backtest",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "options": {
+    "costs": "none",
+    "maxQty": "1"
+  },
+  "expected": "expected.json",
+  "why": "data-and-trading.md §4.10 rule 4 and glot-spec decisions.md item 1.97: with `oversize = split`, a volume q above max_qty becomes n = floor(q / max_qty) orders of max_qty, then one order for the remainder when it is at least min_qty, with suffixes #1, #2, ... max_qty is 1 (option `maxQty`), min_qty the default 0.0001 (item 1.108). lots(2.5) gives n = 2 orders of 1 and a remainder of 0.5 >= 0.0001: L#1 1, L#2 1, L#3 0.5 on the hedging account, each its own position. All fill at bar 1's open and `close_all` on bar 1 closes them at bar 2's open; the three close at the same moment and are listed by entry order (item 1.106). Quantities have the 4 decimals of qty_step 0.0001."
+}

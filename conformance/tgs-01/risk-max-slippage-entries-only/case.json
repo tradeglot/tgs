@@ -1,0 +1,12 @@
+{
+  "id": "tgs-01/risk-max-slippage-entries-only",
+  "standard": "TGS-1",
+  "kind": "backtest",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "options": {
+    "costs": "none"
+  },
+  "expected": "expected.json",
+  "why": "data-and-trading.md §4.12 and glot-spec decisions.md item 1.99: `max_slippage` limits only fills that open or increase a position; exits always fill. With costs off and no ticks, the reference price of an order is the close of the bar that sends it, and the fill is the next bar's open. The limit is 0.1. The program buys when flat and closes when long. Bar 0 (close 10) buys; the fill at bar 1's open, 10.05, is 0.05 away and stands. Bar 1 (close 10) closes; bar 2 opens at 9, 1 away, but an exit is never dropped: exit 9, P&L -1.05. Bar 2 (close 9) buys; bar 3 opens at 9.5, 0.5 away > 0.1, so the opening fill is dropped with GLT-R1014. Bar 3 (close 9.5) buys again and fills at bar 4's open, 9.5 (0 away). Bar 4 (close 10) closes; bar 5 opens at 11, 1 away, and the exit fills at 11: +1.5. Bar 5's buy has no next bar. Net -1.05 + 1.5 = 0.45."
+}

@@ -1,0 +1,10 @@
+{
+  "id": "tgs-01/core-str-substring-out-of-range",
+  "standard": "TGS-1",
+  "kind": "run",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "expectFailure": true,
+  "expectCode": "GLT-E0213",
+  "why": "core.md §4: `str.substring(s, from, to)` is half-open [from, to) by code point, and an index outside [0, len] (or from > to) is run-time error GLT-E0213. \"abc\" has length 3, so to = 5 is outside [0, 3]: the run stops on bar 0 with GLT-E0213 instead of clamping to \"c\"."
+}

@@ -1,0 +1,8 @@
+glot 0.3
+
+strategy "OCO" (fill = pine, account = hedging)
+
+if bar_index == 0 {
+    trade.buy(size = lots(1), type = stop, price = 11.0, oco = "brk", id = "U", reason = "up")
+    trade.sell(size = lots(1), type = stop, price = 9.0, oco = "brk", id = "D", reason = "down")
+}

@@ -1,0 +1,8 @@
+glot 0.3
+
+strategy "Expiry" (fill = pine, account = hedging)
+
+if bar_index == 0 {
+    trade.buy(size = lots(1), type = limit, price = 9.5, expiry = until(time + 2h), id = "A", reason = "until_close")
+    trade.buy(size = lots(1), type = limit, price = 9.5, expiry = 30m, id = "B", reason = "short_life")
+}

@@ -1,0 +1,11 @@
+glot 0.3
+
+expert "Hourly flip" (account = netting)
+
+on_bar(H1) {
+    if position.size == 0 {
+        trade.buy(size = lots(1), id = "L")
+    } else {
+        trade.close()
+    }
+}

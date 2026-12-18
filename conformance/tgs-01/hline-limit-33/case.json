@@ -1,0 +1,10 @@
+{
+  "id": "tgs-01/hline-limit-33",
+  "standard": "TGS-1",
+  "kind": "check",
+  "program": "program.glot",
+  "expectFailure": true,
+  "expectCode": "GLT-E0613",
+  "expectLocation": "37:1",
+  "why": "data-and-trading.md §11 (object count limits): at most 32 `hline` call sites per program; more is compile error GLT-E0613. The 33 calls are on lines 5 to 37, and the error is about a call, so it points at the first character of the 33rd call, line 37, column 1 (glot-spec decisions.md item 1.105)."
+}

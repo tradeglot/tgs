@@ -1,0 +1,10 @@
+{
+  "id": "tgs-01/math-clamp-bounds",
+  "standard": "TGS-1",
+  "kind": "run",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "expectFailure": true,
+  "expectCode": "GLT-E0211",
+  "why": "core.md §3.1: math.clamp(x, lo, hi) with lo > hi is run-time error GLT-E0211. lo = 2 > hi = 1, so the run stops on bar 0."
+}

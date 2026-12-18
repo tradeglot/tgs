@@ -54,6 +54,7 @@ def validate(folder: Path, case: dict) -> list[str]:
     for sym, f in case.get("others", {}).items():
         if not (folder / f).is_file():
             problems.append(f"others: {f} ({sym}) does not exist")
+    problems += option_problems(folder, case)
     expected_id = f"{folder.parent.name}/{folder.name}"
     if case.get("id") != expected_id:
         problems.append(f"id should be {expected_id!r}")
@@ -99,6 +100,36 @@ def with_args(folder: Path, case: dict) -> list[str]:
     return args
 
 
+# Backtest `options` that set the run's symbol rules or inputs: option name -> command line flag.
+# Values are passed as written; the ones in FILE_OPTIONS name a file in the case folder.
+SYMBOL_OPTIONS = {
+    "capital": "--capital", "point": "--point", "qtyStep": "--qty-step", "minQty": "--min-qty",
+    "maxQty": "--max-qty", "maxQtyTotal": "--max-qty-total", "stopsLevel": "--stops-level",
+    "freezeLevel": "--freeze-level", "pip": "--pip", "tradeMode": "--trade-mode",
+    "currencies": "--currencies", "news": "--news", "ticks": "--ticks",
+    "spread": "--spread", "slippage": "--slippage", "commissionPct": "--commission-pct",
+}
+FILE_OPTIONS = {"news", "ticks"}
+
+
+def option_args(folder: Path, opts: dict) -> list[str]:
+    args = []
+    for key, flag in SYMBOL_OPTIONS.items():
+        if key in opts:
+            value = str(folder / opts[key]) if key in FILE_OPTIONS else str(opts[key])
+            args += [flag, value]
+    return args
+
+
+def option_problems(folder: Path, case: dict) -> list[str]:
+    opts = case.get("options", {})
+    problems = [f"options: {opts[k]} ({k}) does not exist" for k in FILE_OPTIONS
+                if k in opts and not (folder / opts[k]).is_file()]
+    known = set(SYMBOL_OPTIONS) | {"costs", "inSamplePct", "marketplace"}
+    problems += [f"options: unknown key {k!r}" for k in opts if k not in known]
+    return problems
+
+
 def expect_outcome(case: dict, p: subprocess.CompletedProcess) -> list[str]:
     """`expectFailure`, `expectCode` and `expectLocation` against a finished command."""
     out = p.stdout + p.stderr
@@ -131,6 +162,7 @@ def run_case(glot: str, folder: Path, case: dict) -> list[str]:
             args.append("--no-costs")
         if "inSamplePct" in opts:
             args += ["--in-sample", str(opts["inSamplePct"])]
+        args += option_args(folder, opts)
     p = subprocess.run(args, capture_output=True, text=True)
     if case.get("expectFailure"):
         return expect_outcome(case, p)

@@ -1,0 +1,14 @@
+glot 0.3
+
+indicator "Time parts"
+
+plot(time.year(time), "year")
+plot(time.month(time), "month")
+plot(time.day(time), "day")
+plot(time.hour(time), "hour")
+plot(time.minute(time), "minute")
+plot(time.second(time), "second")
+plot(time.dayofweek(time), "dow")
+plot(time.weekofyear(time), "week")
+plot(time.hour(time, "America/New_York"), "hour_ny")
+plot(time.day(time, "America/New_York"), "day_ny")

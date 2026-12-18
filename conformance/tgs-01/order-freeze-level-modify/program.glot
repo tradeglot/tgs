@@ -1,0 +1,10 @@
+glot 0.3
+
+strategy "Freeze level" (fill = pine, account = netting)
+
+if bar_index == 0 {
+    trade.buy(size = lots(1), type = limit, price = 9.5, id = "P", reason = "dip")
+}
+if bar_index == 1 {
+    trade.modify("P", price = 9.0)
+}

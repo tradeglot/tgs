@@ -1,0 +1,12 @@
+{
+  "id": "tgs-01/risk-trading-hours-gate-time",
+  "standard": "TGS-1",
+  "kind": "backtest",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "options": {
+    "costs": "none"
+  },
+  "expected": "expected.json",
+  "why": "data-and-trading.md §8.1 and glot-spec decisions.md item 1.94: in a bar run the gate time of `trading_hours` is the bar's open `time`. H1 bars start at 00:00 UTC on 2023-11-14 (1,699,920,000,000), opens 10 to 15. The session 02:00-04:00 UTC excludes 04:00. The program buys when flat and closes when long; market orders fill at the next bar's open. Bar 0 (00:00) and bar 1 (01:00) are outside the session, so both buys are blocked with GLT-R1002, although bar 1 closes at 02:00 (a check at the close would let it through). Bar 2 (02:00) passes; the buy fills at bar 3's open, 13 at 03:00. Bar 3 sends `trade.close`, which the gate always lets through; it fills at bar 4's open, 14 at 04:00. Bars 4 and 5 (04:00, 05:00) are outside again: GLT-R1002. One trade, 14 - 13 = 1.00 (1 lot, contract size 1, costs off); `warnings` names the rejection code (item 1.106)."
+}

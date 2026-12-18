@@ -1,0 +1,8 @@
+{
+  "id": "tgs-01/order-lots-not-portable",
+  "standard": "TGS-1",
+  "kind": "check",
+  "program": "program.glot",
+  "expectCode": "GLT-W0301",
+  "why": "Spec §9.3 and the code table: `lots(x)` is allowed, but the bot is not portable and cannot export TGS-13 signals, so the check passes with warning GLT-W0301."
+}

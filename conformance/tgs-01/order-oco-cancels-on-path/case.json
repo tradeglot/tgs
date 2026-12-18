@@ -1,0 +1,12 @@
+{
+  "id": "tgs-01/order-oco-cancels-on-path",
+  "standard": "TGS-1",
+  "kind": "backtest",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "options": {
+    "costs": "none"
+  },
+  "expected": "expected.json",
+  "why": "data-and-trading.md §4.9 and §4.17 rule 3: a fill cancels the other orders of its `oco` group at once, and they cannot fill later on the same path. Bar 0 places a buy stop at 11 (U) and a sell stop at 9 (D) in group \"brk\" on the hedging account. Bar 1 opens at 10; its high 11.4 is 1.4 away and its low 8.5 is 1.5 away, so the path goes up first: U fills at its level, 11, and D is cancelled. The path then falls to 8.5 through 9, where D would have filled had it stayed. The end of data closes U at the last close, 9.5: one trade, 9.5 - 11 = -1.50."
+}

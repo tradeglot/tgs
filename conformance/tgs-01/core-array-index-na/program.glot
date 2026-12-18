@@ -1,0 +1,8 @@
+glot 0.3
+
+indicator "Array index na"
+
+let a = array<float>()
+a.push(1.0)
+let i = bar_index == 1 ? na : 0
+plot(a[i], "x")

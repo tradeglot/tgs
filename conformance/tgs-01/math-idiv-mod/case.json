@@ -1,0 +1,10 @@
+{
+  "id": "tgs-01/math-idiv-mod",
+  "standard": "TGS-1",
+  "kind": "run",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "expected": "expected.csv",
+  "tolerance": 1e-09,
+  "why": "core.md §3.3: `idiv` truncates toward 0: idiv(-7, 2) = -3 (not -4), idiv(7, 2) = 3. `math.mod` has the sign of b: mod(-7, 2) = -7 - 2 × floor(-3.5) = -7 + 8 = 1, and mod(7, -2) = 7 - (-2) × floor(-3.5) = 7 - 8 = -1. The `%` operator keeps the sign of the dividend: -7 % 2 = -1. With floats, mod(-7.5, 2.0) = -7.5 - 2 × floor(-3.75) = -7.5 + 8 = 0.5. A float mod by 0.0 is na (only int gives GLT-E0214), so `?? -1.0` gives -1. The same on every bar."
+}

@@ -1,0 +1,12 @@
+{
+  "id": "tgs-01/fill-mt5-without-ticks",
+  "standard": "TGS-1",
+  "kind": "backtest",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "options": {
+    "costs": "none"
+  },
+  "expected": "expected.json",
+  "why": "glot-spec decisions.md item 1.107: `fill = mt5` with no ticks or M1 data takes each bar as its own only M1 bar, the four `pine` points (open, nearer extreme, other extreme, close; equal distances low first), and event times are the bars' times. Each buy has SL and TP 1 away from the fill. The first fills at bar 1's open, 10 (SL 9, TP 11); bar 1's high 11.5 and low 8.5 are both 1.5 from the open, so the low comes first: SL at 9, -1, at bar 1's time 120,000. Flat again on bar 1, the program buys; it fills at bar 2's open, 10. Bar 2's high 11.2 is 1.2 away and its low 8.6 is 1.4 away, so the high comes first: TP at 11, +1, at 180,000. Net 0.00."
+}

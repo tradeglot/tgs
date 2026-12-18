@@ -1,0 +1,10 @@
+{
+  "id": "tgs-01/map-missing-key",
+  "standard": "TGS-1",
+  "kind": "run",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "expectFailure": true,
+  "expectCode": "GLT-E0215",
+  "why": "core.md §8: reading `m[k]` with a key that is not in the map is run-time error GLT-E0215 (only `get` gives na). The map holds \"a\" only, so m[\"b\"] stops the run on bar 0 with GLT-E0215."
+}

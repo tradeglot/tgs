@@ -1,0 +1,15 @@
+glot 0.3
+
+indicator "Strict to_number"
+
+plot(str.to_number(" 1") ?? -1.0, "lead_space")
+plot(str.to_number("1 ") ?? -1.0, "trail_space")
+plot(str.to_number(str.trim(" 1 ")) ?? -1.0, "trimmed")
+plot(str.to_number("+3") ?? -1.0, "plus")
+plot(str.to_number(".5") ?? -1.0, "no_int_digits")
+plot(str.to_number("5.") ?? -1.0, "no_frac_digits")
+plot(str.to_number("1_000") ?? -1.0, "underscore")
+plot(str.to_number("inf") ?? -1.0, "inf")
+plot(str.to_number("2E-2") ?? -1.0, "upper_e")
+plot(str.len(str.substring("abc", 1)), "sub_to_end")
+plot(str.len(str.substring("abc", 3, 3)), "sub_empty")

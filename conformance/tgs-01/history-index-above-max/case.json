@@ -1,0 +1,10 @@
+{
+  "id": "tgs-01/history-index-above-max",
+  "standard": "TGS-1",
+  "kind": "run",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "expectFailure": true,
+  "expectCode": "GLT-E0211",
+  "why": "core.md §1.7: with `history(x, max = 2)`, an index above max (or below 0) is run-time error GLT-E0211, not na. h[bar_index] reads h[0], h[1] and h[2] on bars 0 to 2 (each the close of bar 0, 10); on bar 3 the index is 3 > 2, so the run stops with GLT-E0211."
+}

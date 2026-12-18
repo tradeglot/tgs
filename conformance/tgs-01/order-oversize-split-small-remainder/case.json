@@ -1,0 +1,14 @@
+{
+  "id": "tgs-01/order-oversize-split-small-remainder",
+  "standard": "TGS-1",
+  "kind": "backtest",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "options": {
+    "costs": "none",
+    "maxQty": "1",
+    "minQty": "0.5"
+  },
+  "expected": "expected.json",
+  "why": "data-and-trading.md §4.10 rule 4 and glot-spec decisions.md item 1.97: a split remainder below min_qty is dropped, never rounded up. max_qty is 1 and min_qty 0.5 (options `maxQty`, `minQty`). lots(2.3) gives two orders of 1 (L#1, L#2) and a remainder of 0.3 < 0.5, which is dropped: two trades of 1 lot, not three, and no order of 0.5."
+}

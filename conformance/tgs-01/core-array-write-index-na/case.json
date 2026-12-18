@@ -1,0 +1,10 @@
+{
+  "id": "tgs-01/core-array-write-index-na",
+  "standard": "TGS-1",
+  "kind": "run",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "expectFailure": true,
+  "expectCode": "GLT-E0213",
+  "why": "glot-spec decisions.md item 1.111: writing `a[i] = v` with i equal to na is run-time error GLT-E0213, the same as reading (a write has no na result to fall back on). Bar 0 writes a[0] = 2; on bar 1 i is na and the run stops with GLT-E0213."
+}

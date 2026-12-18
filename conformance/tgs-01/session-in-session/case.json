@@ -1,0 +1,10 @@
+{
+  "id": "tgs-01/session-in-session",
+  "standard": "TGS-1",
+  "kind": "run",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "expected": "expected.csv",
+  "tolerance": 1e-09,
+  "why": "data-and-trading.md §3.1 and §3.2: `in_session(s)` tests the bar's open `time` in the session's own time zone; days are ISO (1 = Monday), the end time is excluded, and for a segment that crosses midnight the day in `:days` is the starting day. `ny` is 09:30-16:00 Monday to Friday in New York. Bar 0, Friday 2024-07-05 13:30 UTC = 09:30 EDT: inside (1). Bar 1, 20:00 UTC = 16:00 EDT: the end, excluded (0). Bar 2, Saturday 14:00 UTC = 10:00 EDT: not a weekday (0). Bar 5, Friday 2024-12-06 14:30 UTC = 09:30 EST (UTC-5): inside, so the time zone's daylight saving rule is used (1). `night` is 22:00-06:00 starting on Saturday, UTC: bar 3, Saturday 23:00, and bar 4, Sunday 05:59, are both in Saturday's segment (1); the others are not (0). \"24x7\" is always open (1)."
+}

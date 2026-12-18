@@ -1,0 +1,7 @@
+glot 0.3
+
+indicator "Map missing key"
+
+let m = map<string, float>()
+m["a"] = 1.0
+plot(m["b"], "x")

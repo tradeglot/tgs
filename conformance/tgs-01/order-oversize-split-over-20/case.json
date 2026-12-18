@@ -1,0 +1,13 @@
+{
+  "id": "tgs-01/order-oversize-split-over-20",
+  "standard": "TGS-1",
+  "kind": "backtest",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "options": {
+    "costs": "none",
+    "maxQty": "1"
+  },
+  "expected": "expected.json",
+  "why": "data-and-trading.md §4.10 rule 4 and glot-spec decisions.md item 1.97: more than 20 parts rejects the whole order with GLT-R2102 and places nothing. max_qty is 1 (option `maxQty`); lots(21) would need 21 orders of 1, so no part is placed: no trade, and `warnings` names GLT-R2102."
+}

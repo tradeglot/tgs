@@ -1,0 +1,12 @@
+{
+  "id": "tgs-01/order-modify-sl",
+  "standard": "TGS-1",
+  "kind": "backtest",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "options": {
+    "costs": "none"
+  },
+  "expected": "expected.json",
+  "why": "data-and-trading.md §4.13 and §4.18: `trade.modify` changes the SL from the next path point. Bar 0 buys with SL 3 below; it fills at bar 1's open, 10, SL 7. Bar 1 (low 9.6) does not reach 7; at its close `trade.modify(\"L\", sl = level(9.5))` moves the SL, effective from bar 2's open. Bar 2 opens at 10, goes to its high first (0.2 against 0.6), then down to 9.4 through 9.5: the SL fills at 9.5 at bar 2's time, 180,000. P&L -0.50; without the modify the position would have run to the end."
+}

@@ -1,0 +1,13 @@
+glot 0.3
+
+strategy "News window" (fill = pine, account = netting)
+
+risk {
+    block_news = news(impact = high, before = 15m, after = 15m)
+}
+
+if position.size == 0 {
+    trade.buy(size = lots(1), id = "L", reason = "flat")
+} else {
+    trade.close(reason = "flip")
+}

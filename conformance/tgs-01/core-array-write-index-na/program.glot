@@ -1,0 +1,9 @@
+glot 0.3
+
+indicator "Array write at index na"
+
+let a = array<float>()
+a.push(1.0)
+let i = bar_index == 1 ? na : 0
+a[i] = 2.0
+plot(a[0], "x")

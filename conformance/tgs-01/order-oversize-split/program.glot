@@ -1,0 +1,10 @@
+glot 0.3
+
+strategy "Oversize split" (fill = pine, account = hedging)
+
+if bar_index == 0 {
+    trade.buy(size = lots(2.5), id = "L", reason = "big", oversize = split)
+}
+if bar_index == 1 {
+    trade.close_all(reason = "done")
+}

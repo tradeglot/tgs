@@ -1,0 +1,5 @@
+time,lead_space,trail_space,trimmed,plus,no_int_digits,no_frac_digits,underscore,inf,upper_e,sub_to_end,sub_empty
+1000,-1,-1,1,3,-1,-1,-1,-1,0.02,2,0
+2000,-1,-1,1,3,-1,-1,-1,-1,0.02,2,0
+3000,-1,-1,1,3,-1,-1,-1,-1,0.02,2,0
+4000,-1,-1,1,3,-1,-1,-1,-1,0.02,2,0

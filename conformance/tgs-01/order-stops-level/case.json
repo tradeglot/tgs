@@ -1,0 +1,13 @@
+{
+  "id": "tgs-01/order-stops-level",
+  "standard": "TGS-1",
+  "kind": "backtest",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "options": {
+    "costs": "none",
+    "stopsLevel": "0.5"
+  },
+  "expected": "expected.json",
+  "why": "data-and-trading.md §4.4 and glot-spec decisions.md item 1.100: a level passes `stops_level` when its distance is at or above it, and an SL attached to a pending order is measured from that order's price. stops_level is 0.5 (option `stopsLevel`), hedging account. A: market buy with SL 0.5 below; the distance equals the level and passes; A fills at bar 1's open, 10, SL 9.5. B (bar 1): buy limit at 9 with SL 8.6, 0.4 from the order's price < 0.5: rejected with GLT-R2105. C (bar 2): buy limit at 9 with SL 8.5, exactly 0.5: placed. Bar 3 (open 10, high 10.2, low 9) goes to the high first (0.2 away, against 1), then down: A's SL fills at 9.5, then C's limit at 9. The end of data closes C at the last close, 9.5. Two trades, A and C; had B been placed it would have filled at 9 too."
+}
