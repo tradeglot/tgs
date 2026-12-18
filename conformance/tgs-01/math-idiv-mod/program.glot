@@ -1,0 +1,11 @@
+glot 0.3
+
+indicator "Integer division and modulo"
+
+plot(math.idiv(-7, 2), "idiv_neg")
+plot(math.idiv(7, 2), "idiv_pos")
+plot(math.mod(-7, 2), "mod_neg_a")
+plot(math.mod(7, -2), "mod_neg_b")
+plot(-7 % 2, "rem_op")
+plot(math.mod(-7.5, 2.0), "mod_float")
+plot(math.mod(5.0, 0.0) ?? -1.0, "mod_float_zero")

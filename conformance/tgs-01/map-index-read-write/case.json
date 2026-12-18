@@ -1,0 +1,10 @@
+{
+  "id": "tgs-01/map-index-read-write",
+  "standard": "TGS-1",
+  "kind": "run",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "expected": "expected.csv",
+  "tolerance": 1e-09,
+  "why": "core.md §8: `m[k] = v` writes and `m[k]` reads. The map is made anew on each bar (`let`). \"a\" is set to 1, \"b\" to 2, then \"a\" again to close: a set on an existing key replaces the value and keeps its position, so the size stays 2 and keys()[0] is still \"a\" (1). m[\"a\"] is the close (10, 12, 8, 11), m[\"b\"] + m[\"a\"] is close + 2 (12, 14, 10, 13). `get` of a missing key gives na, so `?? -1.0` gives -1."
+}

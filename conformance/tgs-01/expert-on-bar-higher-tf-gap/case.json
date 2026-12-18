@@ -1,0 +1,12 @@
+{
+  "id": "tgs-01/expert-on-bar-higher-tf-gap",
+  "standard": "TGS-1",
+  "kind": "backtest",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "options": {
+    "costs": "none"
+  },
+  "expected": "expected.json",
+  "why": "data-and-trading.md \u00a79.2 and glot-spec decisions.md item 1.112: the M15 chart bars are grouped into UTC-aligned H1 buckets. Bars 0 to 5 start at 22:00, 22:15, ..., 23:15 UTC (opens 10 to 15); then the data has a gap and bars 6 to 8 start at 01:00, 01:15, 01:30 (opens 16 to 18); every bar's range is open \u00b1 0.5. Bucket 22:00-23:00 closes at the close of bar 3 (23:00): `on_bar(H1)` runs then, finds no position and buys; the market order fills at the next path point, bar 4's open, 14 at 23:00 (1,700,002,800,000). No bar reaches 00:00, the end of bucket 23:00-00:00, so that bucket closes at the first data point after the gap and its block runs before every event of that point. An expert with no ticks has each bar's four `pine` points as its data (item 1.107), so that point is bar 6's open, 16 at 01:00 (1,700,010,000,000): the block finds the position and closes it at that point, 16. Bucket 01:00-02:00 is still open when the data ends (the last bar closes at 01:45), so it never fires and nothing reopens. One trade, P&L 16 - 14 = 2.00 (1 lot, contract size 1, costs off)."
+}

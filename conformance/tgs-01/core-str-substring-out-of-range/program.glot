@@ -1,0 +1,5 @@
+glot 0.3
+
+indicator "Substring out of range"
+
+plot(str.len(str.substring("abc", 2, 5)), "x")

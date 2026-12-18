@@ -1,0 +1,10 @@
+{
+  "id": "tgs-01/math-idiv-by-zero",
+  "standard": "TGS-1",
+  "kind": "run",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "expectFailure": true,
+  "expectCode": "GLT-E0214",
+  "why": "core.md §3.3: math.idiv(a, b) with b = 0 is run-time error GLT-E0214. bar_index is 0 on the first bar, so idiv(7, 0) stops the run there with GLT-E0214 instead of giving na."
+}

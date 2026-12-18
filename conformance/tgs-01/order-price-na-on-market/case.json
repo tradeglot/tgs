@@ -1,0 +1,7 @@
+{
+  "id": "tgs-01/order-price-na-on-market",
+  "standard": "TGS-1",
+  "kind": "check",
+  "program": "program.glot",
+  "why": "glot-spec decisions.md item 1.109: writing the literal na for `price` on a `type = market` order is the parameter's default and means the same as leaving it out, so it is not GLT-E0311 and the check passes."
+}

@@ -1,0 +1,7 @@
+glot 0.3
+
+strategy "Fixed lots" (fill = pine, account = netting)
+
+if bar_index == 0 {
+    trade.buy(size = lots(1), id = "L", reason = "probe")
+}

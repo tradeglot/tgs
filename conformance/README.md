@@ -4,7 +4,7 @@ Each standard that describes behavior has a suite of cases here. An implementati
 
 | Folder | Standard | Status |
 | --- | --- | --- |
-| [`tgs-01/`](tgs-01/) | TGS-1, the Glot language: indicator values bar by bar, strategy reports and fills, risk gate rejections, static checks, run-time errors, `test` blocks | 76 cases |
+| [`tgs-01/`](tgs-01/) | TGS-1, the Glot language: indicator values bar by bar, strategy reports and fills, risk gate rejections, static checks, run-time errors, `test` blocks | 94 cases |
 | [`mt5-parity/`](mt5-parity/README.md) | TGS-7, MetaTrader 5 parity of the MT5 fill model and the bar builder | Planned |
 
 ## Case format

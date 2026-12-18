@@ -1,0 +1,10 @@
+{
+  "id": "tgs-01/history-max-out-of-range",
+  "standard": "TGS-1",
+  "kind": "run",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "expectFailure": true,
+  "expectCode": "GLT-E0211",
+  "why": "core.md §1.7 and glot-spec decisions.md item 1.115: the `max` of `history(x, max)` must satisfy 1 <= max <= 50,000; otherwise it is GLT-E0211 (at compile time). max = 0 is below the range, so the program does not run and the output names GLT-E0211. This case only asks that the run fails with that code; it does not tell a compile-time report from a run-time one."
+}

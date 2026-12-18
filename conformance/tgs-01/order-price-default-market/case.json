@@ -1,0 +1,9 @@
+{
+  "id": "tgs-01/order-price-default-market",
+  "standard": "TGS-1",
+  "kind": "check",
+  "program": "program.glot",
+  "expectFailure": true,
+  "expectCode": "GLT-E0311",
+  "why": "data-and-trading.md §4.2: `type` defaults to `market`, and glot-spec decisions.md item 1.110 counts a left-out `type` as the literal `market`. A `price` without `type = limit` or `stop` is therefore GLT-E0311 at compile time, not a limit order."
+}

@@ -1,0 +1,10 @@
+{
+  "id": "tgs-01/core-str-to-number-strict",
+  "standard": "TGS-1",
+  "kind": "run",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "expected": "expected.csv",
+  "tolerance": 1e-09,
+  "why": "core.md §4: `to_number` recognizes `[+-]?digits[.digits]?[eE[+-]?digits]?` and nothing else; leading or trailing white space, underscores and `inf` are not accepted. So \" 1\" and \"1 \" give na (-1 through `?? -1.0`), while to_number(trim(\" 1 \")) = 1. \"+3\" = 3. \".5\" has no digits before the point and \"5.\" none after it, so both are na. \"1_000\" and \"inf\" are na. \"2E-2\" uses the capital E: 0.02. substring(\"abc\", 1) runs to the end (`to = na`): \"bc\", length 2; substring(\"abc\", 3, 3) is the empty range [3, 3), length 0 (3 = len is allowed). The same on every bar."
+}

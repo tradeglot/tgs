@@ -1,0 +1,5 @@
+glot 0.3
+
+indicator "Integer division by zero"
+
+plot(math.idiv(7, bar_index), "x")

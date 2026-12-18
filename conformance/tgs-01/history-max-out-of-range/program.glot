@@ -1,0 +1,6 @@
+glot 0.3
+
+indicator "History cap out of range"
+
+let h = history(close, max = 0)
+plot(h[0], "x")

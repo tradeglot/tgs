@@ -1,0 +1,10 @@
+glot 0.3
+
+indicator "History with a cap"
+
+let h = history(close, max = 2)
+let k = bar_index % 3
+let n = bar_index == 2 ? na : 1
+plot(h[math.min(k, 2)], "h_dyn")
+plot(h[n], "h_na")
+plot(close[n], "x_na")

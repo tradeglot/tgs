@@ -1,0 +1,5 @@
+time,idiv_neg,idiv_pos,mod_neg_a,mod_neg_b,rem_op,mod_float,mod_float_zero
+1000,-3,3,1,-1,-1,0.5,-1
+2000,-3,3,1,-1,-1,0.5,-1
+3000,-3,3,1,-1,-1,0.5,-1
+4000,-3,3,1,-1,-1,0.5,-1

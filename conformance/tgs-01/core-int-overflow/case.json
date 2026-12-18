@@ -1,0 +1,10 @@
+{
+  "id": "tgs-01/core-int-overflow",
+  "standard": "TGS-1",
+  "kind": "run",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "expectFailure": true,
+  "expectCode": "GLT-E0218",
+  "why": "core.md §1.1 and §1.5: `int` is 64-bit and `+` on two ints is overflow-checked; a result outside [-2^63, 2^63 - 1] is run-time error GLT-E0218, never a wraparound. On bar 0, 9,223,372,036,854,775,807 + 0 is the largest int and is fine; on bar 1, + 1 overflows, so the run stops with GLT-E0218 (a wraparound would plot -2^63)."
+}

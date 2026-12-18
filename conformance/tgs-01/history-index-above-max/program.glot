@@ -1,0 +1,6 @@
+glot 0.3
+
+indicator "History index above the cap"
+
+let h = history(close, max = 2)
+plot(h[bar_index], "x")

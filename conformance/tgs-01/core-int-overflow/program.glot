@@ -1,0 +1,6 @@
+glot 0.3
+
+indicator "Integer overflow"
+
+let big = 9223372036854775807
+plot(big + bar_index, "x")
