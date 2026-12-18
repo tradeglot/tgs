@@ -2,7 +2,7 @@ glot 0.3
 
 indicator "pivot ties"
 
-let inv = 10 - high
+let inv = 10 - high.raw
 plot(ta.pivothigh(high, 1, 1), "ph11")
 plot(ta.pivothigh(high, 2, 2), "ph22")
 plot(ta.pivotlow(inv, 1, 1), "pl11")
