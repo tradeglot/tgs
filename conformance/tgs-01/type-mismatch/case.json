@@ -1,0 +1,9 @@
+{
+  "id": "tgs-01/type-mismatch",
+  "standard": "TGS-1",
+  "kind": "check",
+  "program": "program.glot",
+  "expectFailure": true,
+  "expectCode": "GLT-E0003",
+  "why": "Spec §14 (glot-spec decisions.md item 1.77): a value whose type is not the one its place requires is GLT-E0003; here a string initializes a variable declared `int`. There are no implicit conversions other than int to float (core.md §1.3)."
+}

@@ -1,0 +1,9 @@
+{
+  "id": "tgs-01/plot-in-branch",
+  "standard": "TGS-1",
+  "kind": "check",
+  "program": "program.glot",
+  "expectFailure": true,
+  "expectCode": "GLT-E0611",
+  "why": "data-and-trading.md §11.1 (glot-spec decisions.md item 1.75): `plot*` call sites must be static, at the top level, once per bar; inside an `if` it is GLT-E0611. Conditional drawing is `plot(cond ? x : na)`."
+}

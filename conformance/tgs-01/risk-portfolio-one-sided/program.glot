@@ -1,0 +1,20 @@
+glot 0.3
+
+strategy "Portfolio risk, stop in profit" (fill = pine, account = hedging)
+
+risk {
+    max_portfolio_risk = 1%
+}
+
+if bar_index == 0 {
+    trade.buy(size = lots(60), sl = dist.price(1), id = "A", reason = "first")
+}
+if bar_index == 2 {
+    trade.modify("A", sl = level(101.0), reason = "lock_profit")
+}
+if bar_index == 3 {
+    trade.buy(size = lots(60), sl = dist.price(1), id = "B", reason = "second")
+}
+if bar_index == 4 {
+    trade.close_all(reason = "done")
+}

@@ -1,0 +1,9 @@
+{
+  "id": "tgs-01/trade-in-indicator",
+  "standard": "TGS-1",
+  "kind": "check",
+  "program": "program.glot",
+  "expectFailure": true,
+  "expectCode": "GLT-E0701",
+  "why": "Spec §14 and data-and-trading.md §4: `trade.*` belongs to `strategy` and `expert` only; in an `indicator` it is GLT-E0701."
+}

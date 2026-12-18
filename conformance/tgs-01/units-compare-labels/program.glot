@@ -1,0 +1,6 @@
+glot 0.3
+
+indicator "Price compared with an oscillator"
+
+let r = ta.rsi(close, 14)
+plot(close > r ? 1 : 0, "c")

@@ -1,0 +1,34 @@
+glot 0.3
+
+indicator "Ranges and loops"
+
+mut a = 0
+for i in 0..4 {
+    a += i
+}
+mut b = 0
+for i in 0..=4 {
+    b += i
+}
+mut c = 0
+for i in 3..3 {
+    c += 1
+}
+mut d = 0
+for i in 3..=3 {
+    d += i
+}
+mut e = 0
+for i in 5..2 {
+    e += 1
+}
+mut k = 1
+while k < 100 {
+    k *= 3
+}
+plot(a, "half_open")
+plot(b, "inclusive")
+plot(c, "empty")
+plot(d, "single")
+plot(e, "down")
+plot(k, "while")

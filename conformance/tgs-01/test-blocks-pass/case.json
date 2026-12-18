@@ -1,0 +1,10 @@
+{
+  "id": "tgs-01/test-blocks-pass",
+  "standard": "TGS-1",
+  "kind": "check",
+  "program": "program.glot",
+  "options": {
+    "marketplace": true
+  },
+  "why": "Spec §16 and ml-and-testing.md §4 (run with `glot check --marketplace`): a marketplace product needs at least 3 `test` blocks, all passing. `expect_eq(7 / 2, 3.5)` passes (int / int is true division, core.md §1.5); `-7 % 3` is -1 (the sign follows the dividend, core.md §1.2); `expect_error(\"GLT-E0214\", ...)` passes because 1 / 0 with int operands is run-time error GLT-E0214. Three passing tests: the check passes."
+}

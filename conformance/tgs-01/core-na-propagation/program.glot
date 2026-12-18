@@ -1,0 +1,12 @@
+glot 0.3
+
+indicator "na propagation"
+
+let p = close[1]
+plot(p + 1, "plus")
+plot(close > p ? 1 : 0, "gt")
+plot(close <= p ? 1 : 0, "le")
+plot(p != close ? 1 : 0, "ne")
+plot(p is na ? 1 : 0, "isna")
+plot(p ?? close, "coalesce")
+plot(close[9], "deep")

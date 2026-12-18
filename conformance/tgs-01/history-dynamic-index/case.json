@@ -1,0 +1,9 @@
+{
+  "id": "tgs-01/history-dynamic-index",
+  "standard": "TGS-1",
+  "kind": "check",
+  "program": "program.glot",
+  "expectFailure": true,
+  "expectCode": "GLT-E0202",
+  "why": "Spec §4.2 and core.md §1.7: a history index that changes from bar to bar must go through `history(x, max = N)` so the depth is known; `close[k]` with `k = bar_index % 3` is GLT-E0202."
+}

@@ -1,0 +1,8 @@
+{
+  "id": "tgs-01/portability-score",
+  "standard": "TGS-1",
+  "kind": "check",
+  "program": "program.glot",
+  "expectCode": "GLT-W1101",
+  "why": "Spec §19 (glot-spec decisions.md item 1.78): a criterion is passed in full or not at all. Sizing with `lots(...)` loses 30, and having no `risk` block and no `max_slippage` loses 15. SL by `dist.*` (20), no symbol string (15), no `time.*` or `session` (10) and no `compat.*` (10) pass. 100 - 30 - 15 = 55, below 80, so the check warns GLT-W1101 and still passes."
+}

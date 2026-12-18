@@ -1,0 +1,9 @@
+{
+  "id": "tgs-01/plot-limit-65",
+  "standard": "TGS-1",
+  "kind": "check",
+  "program": "program.glot",
+  "expectFailure": true,
+  "expectCode": "GLT-E0613",
+  "why": "data-and-trading.md §11.2 and §11.7: at most 64 `plot*` call sites per program; the 65th is GLT-E0613. The limit is counted at compile time because call sites are static (glot-spec decisions.md item 1.75)."
+}

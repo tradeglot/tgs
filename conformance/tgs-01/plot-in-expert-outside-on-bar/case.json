@@ -1,0 +1,9 @@
+{
+  "id": "tgs-01/plot-in-expert-outside-on-bar",
+  "standard": "TGS-1",
+  "kind": "check",
+  "program": "program.glot",
+  "expectFailure": true,
+  "expectCode": "GLT-E0612",
+  "why": "data-and-trading.md §11.1 rule 4: an expert may call `plot*` only inside `on_bar(tf)` of the chart timeframe; in `on_init` it is GLT-E0612."
+}

@@ -1,0 +1,9 @@
+{
+  "id": "tgs-01/history-negative-index",
+  "standard": "TGS-1",
+  "kind": "check",
+  "program": "program.glot",
+  "expectFailure": true,
+  "expectCode": "GLT-E0211",
+  "why": "core.md §1.7: `x[n]` needs n >= 0; a negative constant would read the future, compile error GLT-E0211."
+}

@@ -1,0 +1,8 @@
+glot 0.3
+
+indicator "Order in an indicator"
+
+if close > open {
+    trade.buy(size = equity_pct(10%), sl = dist.price(1), reason = "up")
+}
+plot(close, "c")

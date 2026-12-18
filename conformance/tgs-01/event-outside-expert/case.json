@@ -1,0 +1,9 @@
+{
+  "id": "tgs-01/event-outside-expert",
+  "standard": "TGS-1",
+  "kind": "check",
+  "program": "program.glot",
+  "expectFailure": true,
+  "expectCode": "GLT-E0702",
+  "why": "Spec §9.6 and data-and-trading.md §9: `indicator` and `strategy` have no `on_*` blocks (their body runs every bar); `on_init` in an indicator is GLT-E0702."
+}

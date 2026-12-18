@@ -1,0 +1,10 @@
+{
+  "id": "tgs-01/core-history-index",
+  "standard": "TGS-1",
+  "kind": "run",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "expected": "expected.csv",
+  "tolerance": 1e-09,
+  "why": "Spec §4.2 and core.md §1.7: `x[n]` is the value n bars ago and `na` without enough history; `(a + b)[1]` indexes a hidden series of the expression. Bars (open, high, low, close): (10, 11, 9, 10), (10, 13, 9, 12), (12, 12, 7, 8), (8, 11, 8, 11). `c2` = close[2]: na, na, 10, 12. close - open is 0, 2, -4, 3, so `diff1` = (close - open)[1]: na, 0, 2, -4, and `d12` = d[1] + d[2]: na, na, 2 + 0 = 2, -4 + 2 = -2. SMA(2) of close is na, 11, 10, 9.5, so `sma_prev` = s[1]: na, na, 11, 10. `range3` = high[3] - low[3]: only bar 3 reaches back to bar 0, giving 11 - 9 = 2."
+}

@@ -1,0 +1,10 @@
+{
+  "id": "tgs-01/core-na-propagation",
+  "standard": "TGS-1",
+  "kind": "run",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "expected": "expected.csv",
+  "tolerance": 1e-09,
+  "why": "Spec §4.3 and core.md §1.6 (glot-spec decisions.md item 1.19): an operation with `na` gives `na`, and every comparison with an `na` side is `false`, never `na`. Closes are 10, 12, 8, 11, so `p = close[1]` is na, 10, 12, 8. `plus` = p + 1: na, 11, 13, 9 (the literal 1 is a price distance, glot-spec decisions.md item 1.72). `gt` (close > p): bar 0 compares with na, so false (0); then 12 > 10 (1), 8 > 12 (0), 11 > 8 (1). `le` (close <= p): bar 0 is also false (0), so both `>` and `<=` are false against na; then 0, 1, 0. `ne` (p != close): false on bar 0 even though the values differ, because one side is na; then 1, 1, 1. `isna`: 1, 0, 0, 0. `coalesce` (p ?? close): bar 0 takes close 10; then 10, 12, 8. `deep` = close[9]: never 9 bars of history, so na on every bar (core.md §1.7)."
+}

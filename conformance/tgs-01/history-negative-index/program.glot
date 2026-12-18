@@ -1,0 +1,5 @@
+glot 0.3
+
+indicator "Negative history index"
+
+plot(close[-1], "c")

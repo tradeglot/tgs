@@ -1,0 +1,5 @@
+glot 0.3
+
+indicator "Misspelled member"
+
+plot(ta.emaa(close, 3), "c")

@@ -1,0 +1,10 @@
+{
+  "id": "tgs-01/core-int-division-by-zero",
+  "standard": "TGS-1",
+  "kind": "run",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "expectFailure": true,
+  "expectCode": "GLT-E0214",
+  "why": "core.md §1.5: `int / int` with a zero denominator is run-time error GLT-E0214, even though the result type is float (only a float divided by 0.0 gives na). `bar_index - bar_index` is the int 0, so the run stops on bar 0 with GLT-E0214 instead of plotting na."
+}

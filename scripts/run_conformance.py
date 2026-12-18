@@ -45,6 +45,8 @@ def validate(folder: Path, case: dict) -> list[str]:
     if kind not in KINDS:
         return problems + [f"unknown kind {kind!r}"]
     for key in KINDS[kind]:
+        if key == "expected" and case.get("expectFailure"):
+            continue
         if key not in case:
             problems.append(f"missing `{key}`")
         elif not (folder / case[key]).is_file():
@@ -97,34 +99,46 @@ def with_args(folder: Path, case: dict) -> list[str]:
     return args
 
 
+def expect_outcome(case: dict, p: subprocess.CompletedProcess) -> list[str]:
+    """`expectFailure`, `expectCode` and `expectLocation` against a finished command."""
+    out = p.stdout + p.stderr
+    problems = []
+    if case.get("expectFailure") and p.returncode == 0:
+        problems.append(f"{case['kind']} passed, a failure was expected")
+    if case.get("expectCode") and case["expectCode"] not in out:
+        problems.append(f"no {case['expectCode']} in: {out.strip()[:200]}")
+    if case.get("expectLocation") and f":{case['expectLocation']}:" not in out:
+        problems.append(f"no error at {case['expectLocation']} in: {out.strip()[:200]}")
+    return problems
+
+
 def run_case(glot: str, folder: Path, case: dict) -> list[str]:
     prog = str(folder / case["program"])
+    opts = case.get("options", {})
     if case["kind"] == "check":
-        p = subprocess.run([glot, "check", prog], capture_output=True, text=True)
-        out = p.stdout + p.stderr
-        problems = []
-        if case.get("expectFailure") and p.returncode == 0:
-            problems.append("check passed, a failure was expected")
-        if case.get("expectLocation") and f":{case['expectLocation']}:" not in out:
-            problems.append(f"no error at {case['expectLocation']} in: {out.strip()[:200]}")
+        args = [glot, "check", prog] + (["--marketplace"] if opts.get("marketplace") else [])
+        p = subprocess.run(args, capture_output=True, text=True)
+        problems = expect_outcome(case, p)
+        if not case.get("expectFailure") and p.returncode:
+            problems.append(f"check failed: {(p.stdout + p.stderr).strip()[:200]}")
         return problems
     data = str(folder / case["data"])
+    if case["kind"] == "run":
+        args = [glot, "run", prog, "--data", data] + with_args(folder, case)
+    else:
+        args = [glot, "backtest", prog, "--data", data, "--at", "0"] + with_args(folder, case)
+        if opts.get("costs") == "none":
+            args.append("--no-costs")
+        if "inSamplePct" in opts:
+            args += ["--in-sample", str(opts["inSamplePct"])]
+    p = subprocess.run(args, capture_output=True, text=True)
+    if case.get("expectFailure"):
+        return expect_outcome(case, p)
+    if p.returncode:
+        return [f"{case['kind']} failed: {p.stderr.strip()[:200]}"]
     expected = (folder / case["expected"]).read_text(encoding="utf-8")
     if case["kind"] == "run":
-        p = subprocess.run([glot, "run", prog, "--data", data] + with_args(folder, case),
-                           capture_output=True, text=True)
-        if p.returncode:
-            return [f"run failed: {p.stderr.strip()[:200]}"]
         return compare_csv(expected, p.stdout, case.get("tolerance", 1e-9))
-    opts = case.get("options", {})
-    args = [glot, "backtest", prog, "--data", data, "--at", "0"] + with_args(folder, case)
-    if opts.get("costs") == "none":
-        args.append("--no-costs")
-    if "inSamplePct" in opts:
-        args += ["--in-sample", str(opts["inSamplePct"])]
-    p = subprocess.run(args, capture_output=True, text=True)
-    if p.returncode:
-        return [f"backtest failed: {p.stderr.strip()[:200]}"]
     report = json.loads(p.stdout)
     problems = []
     for path, want in json.loads(expected).items():

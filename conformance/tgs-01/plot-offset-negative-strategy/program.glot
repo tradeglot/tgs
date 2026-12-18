@@ -1,0 +1,5 @@
+glot 0.3
+
+strategy "u" (fill = pine, account = netting)
+
+plot(close, "c", offset = -1)

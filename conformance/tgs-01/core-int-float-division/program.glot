@@ -1,0 +1,13 @@
+glot 0.3
+
+indicator "Integer and float division"
+
+plot(7 / 2, "div")
+plot(bar_index / 2, "bar_half")
+plot(7 % 3, "rem")
+plot(-7 % 3, "rem_neg")
+plot(int(-2.9), "trunc")
+plot(-7.5 % 2.0, "fmod")
+plot(1.0 / 0.0, "fdiv0")
+plot(5.5 % 0.0, "fmod0")
+plot(0.0 / 0.0, "nan")

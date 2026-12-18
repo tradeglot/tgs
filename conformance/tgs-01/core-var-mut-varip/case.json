@@ -1,0 +1,10 @@
+{
+  "id": "tgs-01/core-var-mut-varip",
+  "standard": "TGS-1",
+  "kind": "run",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "expected": "expected.csv",
+  "tolerance": 1e-09,
+  "why": "Spec §5: `var` is initialized once and kept across bars; `mut` is recomputed (reset to its initializer) every bar; `varip` is kept across bars and ticks. A bar-by-bar run has one update per bar, so `varip` counts bars like `var`. Up bars (close > open) are bar 1 (12 > 10) and bar 3 (11 > 8); bar 0 (10 = 10) and bar 2 (8 < 12) are not. `var` n: 0, 1, 1, 2. `mut` m starts at 0 on every bar: 0, 1, 0, 1. `varip` v adds 1 every bar: 1, 2, 3, 4."
+}

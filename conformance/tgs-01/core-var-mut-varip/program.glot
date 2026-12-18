@@ -1,0 +1,16 @@
+glot 0.3
+
+indicator "Variable lifetime"
+
+var n = 0
+mut m = 0
+varip v = 0
+let up = close > open
+if up {
+    n += 1
+    m += 1
+}
+v += 1
+plot(n, "var")
+plot(m, "mut")
+plot(v, "varip")

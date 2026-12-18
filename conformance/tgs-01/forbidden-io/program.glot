@@ -1,0 +1,6 @@
+glot 0.3
+
+indicator "Network call"
+
+let r = http.get("x")
+plot(close, "c")

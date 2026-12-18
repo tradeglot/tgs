@@ -1,0 +1,12 @@
+{
+  "id": "tgs-01/fill-path-nearer-extreme",
+  "standard": "TGS-1",
+  "kind": "backtest",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "options": {
+    "costs": "none"
+  },
+  "expected": "expected.json",
+  "why": "data-and-trading.md §4.17, `fill = pine` path: open, then the extreme nearer to the open. Same program as fill-path-tie-low-first: entry at bar 1's open, 10, SL 9, TP 11. Bar 1's high 11.2 is 1.2 from the open and its low 8.5 is 1.5 away, so the path goes up first and the TP at 11 is reached before the SL: exit 11, P&L +1.00."
+}

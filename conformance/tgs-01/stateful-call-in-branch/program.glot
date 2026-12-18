@@ -1,0 +1,9 @@
+glot 0.3
+
+indicator "Stateful call in a branch"
+
+mut x = 0.0
+if close > open {
+    x = ta.sma(close, 3)
+}
+plot(x, "x")

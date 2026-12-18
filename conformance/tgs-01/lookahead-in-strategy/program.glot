@@ -1,0 +1,6 @@
+glot 0.3
+
+strategy "u" (fill = pine, account = netting)
+
+let h = data.series(symbol, D1, lookahead = on)
+plot(h.close, "c")

@@ -1,0 +1,6 @@
+glot 0.3
+
+indicator "Price plus a plain variable"
+
+let k = 2.0
+plot(close + k, "c")

@@ -1,0 +1,11 @@
+glot 0.3
+
+expert "Two init blocks" (account = netting)
+
+on_init {
+    log.info("a")
+}
+
+on_init {
+    log.info("b")
+}

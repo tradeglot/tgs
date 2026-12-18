@@ -1,0 +1,6 @@
+glot 0.3
+
+indicator "Integer division by zero"
+
+let z = bar_index - bar_index
+plot(7 / z, "q")

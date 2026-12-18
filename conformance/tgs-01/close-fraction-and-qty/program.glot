@@ -1,0 +1,7 @@
+glot 0.3
+
+strategy "u" (fill = pine, account = netting)
+
+if close < open {
+    trade.close("L", fraction = 50%, qty = qty(1), reason = "trim")
+}

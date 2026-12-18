@@ -1,0 +1,12 @@
+{
+  "id": "tgs-01/risk-portfolio-one-sided",
+  "standard": "TGS-1",
+  "kind": "backtest",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "options": {
+    "costs": "none"
+  },
+  "expected": "expected.json",
+  "why": "data-and-trading.md §8.1 `max_portfolio_risk` (glot-spec decisions.md item 1.93): the risk of a long is `size × max(0, avg_price - sl) × contract_size`, so a stop at breakeven or on the profit side counts zero. Same bars and orders as risk-portfolio-reject, except that on bar 2 (close 105) A's SL moves from 99 to 101; the change takes effect from bar 3's open (data-and-trading.md §4.18). On bar 3 equity is 10,000 + 60 × 5 = 10,300 and the limit 1% is 103. A counts 60 × max(0, 100 - 101) = 0, and B adds 60 × 1 = 60: total 60 <= 103, so B passes (the former |avg_price - sl| rule would count 120 and reject it). B fills at bar 4's open, 105 (SL 104, low 104.5 never reaches it; A's SL 101 is never reached). close_all on bar 4 closes both at bar 5's open, 106: A 60 × (106 - 100) = 360.00 and B 60 × (106 - 105) = 60.00, two trades, net 420.00 (contract size 1, costs off)."
+}

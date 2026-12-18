@@ -1,0 +1,10 @@
+{
+  "id": "tgs-01/core-int-float-division",
+  "standard": "TGS-1",
+  "kind": "run",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "expected": "expected.csv",
+  "tolerance": 1e-09,
+  "why": "core.md §1.2 to §1.5: `int / int` is true division and gives a float, so 7 / 2 = 3.5 and bar_index / 2 = 0, 0.5, 1, 1.5. `int % int` takes the sign of the dividend: 7 % 3 = 1, -7 % 3 = -1. `int(x)` rounds toward 0: int(-2.9) = -2. Float `%` is IEEE fmod: -7.5 = -3 * 2 - 1.5, so -1.5. A float divided by 0.0 gives na (not infinity, glot-spec decisions.md item 1.18), float `%` by 0.0 gives na, and 0.0 / 0.0 would be NaN, which is never observable, so na."
+}

@@ -1,0 +1,12 @@
+{
+  "id": "tgs-01/fill-tp-gap-pine",
+  "standard": "TGS-1",
+  "kind": "backtest",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "options": {
+    "costs": "none"
+  },
+  "expected": "expected.json",
+  "why": "data-and-trading.md §4.17 (glot-spec decisions.md item 1.84). The market buy placed on bar 0 fills at bar 1's open, 10; SL and TP are computed from the fill: 9 and 11. Bar 1 stays inside 9.6 to 10.4. Bar 2 opens at 12, beyond the TP: a TP reached through a gap fills at the price of the point with `fill = pine` (12) and at its own level with `fill = mt5` (11). With `fill = pine` the exit is 12, P&L 12 - 10 = 2.00 (1 lot, contract size 1, costs off)."
+}

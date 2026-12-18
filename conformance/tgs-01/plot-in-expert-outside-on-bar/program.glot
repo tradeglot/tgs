@@ -1,0 +1,7 @@
+glot 0.3
+
+expert "Plot in on_init" (account = netting)
+
+on_init {
+    plot(close, "c")
+}

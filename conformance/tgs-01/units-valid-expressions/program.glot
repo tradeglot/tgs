@@ -1,0 +1,11 @@
+glot 0.3
+
+indicator "Unit rules that pass"
+
+plot(close + 1, "lit")
+plot((high + low) / 2, "mid")
+plot((high + low + 2 * close) / 4, "w4")
+plot((open + high + low + close) * 0.25, "quarter")
+plot(open + (close - open) * 0.5, "blend")
+plot((close - open) / (high - low), "ratio")
+plot(close * 2, "scaled")

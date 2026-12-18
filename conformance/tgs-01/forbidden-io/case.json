@@ -1,0 +1,9 @@
+{
+  "id": "tgs-01/forbidden-io",
+  "standard": "TGS-1",
+  "kind": "check",
+  "program": "program.glot",
+  "expectFailure": true,
+  "expectCode": "GLT-E0501",
+  "why": "Spec §12 and error-codes.md (glot-spec decisions.md item 1.76): `http` is a reserved I/O namespace; any use reports GLT-E0501 (not GLT-E0002), since programs have no network, files, processes or environment."
+}

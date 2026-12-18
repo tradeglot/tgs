@@ -1,0 +1,5 @@
+glot 0.3
+
+indicator "Zero length"
+
+plot(ta.sma(close, 0), "c")

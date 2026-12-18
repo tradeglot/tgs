@@ -1,0 +1,12 @@
+{
+  "segments.full.trades": 1,
+  "segments.full.netProfit": {
+    "amount": "2.00",
+    "currency": "USD"
+  },
+  "trades.0.exit_cause": "tp",
+  "trades.0.pnl": {
+    "amount": "2.00",
+    "currency": "USD"
+  }
+}

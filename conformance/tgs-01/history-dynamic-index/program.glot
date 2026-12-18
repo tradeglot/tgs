@@ -1,0 +1,6 @@
+glot 0.3
+
+indicator "Dynamic history index"
+
+let k = bar_index % 3
+plot(close[k], "c")
