@@ -1,0 +1,11 @@
+glot 0.3
+
+indicator "History index"
+
+let d = close - open
+let s = ta.sma(close, 2)
+plot(close[2], "c2")
+plot((close - open)[1], "diff1")
+plot(d[1] + d[2], "d12")
+plot(s[1], "sma_prev")
+plot(high[3] - low[3], "range3")

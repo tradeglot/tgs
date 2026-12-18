@@ -1,0 +1,10 @@
+{
+  "id": "tgs-01/units-valid-expressions",
+  "standard": "TGS-1",
+  "kind": "run",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "expected": "expected.csv",
+  "tolerance": 1e-09,
+  "why": "Spec §4.4 and core.md §1.2 (glot-spec decisions.md items 1.21, 1.72, 1.73): these all pass the units checker. `close + 1` reads the literal as a distance (px + dist = px). A price sum divided back by its weight is a price: (high + low) / 2 (weight 2), (high + low + 2 * close) / 4 (weight 4), (open + high + low + close) * 0.25 (weight 4, 4 × 0.25 = 1). open + (close - open) * 0.5 is px + dist. (close - open) / (high - low) is dist / dist, a ratio; close * 2 is px. Bars (o, h, l, c): (10, 11, 9, 10), (10, 13, 9, 12), (12, 12, 7, 8), (8, 11, 8, 11). lit: 11, 13, 9, 12. mid: 10, 11, 9.5, 9.5. w4: (11 + 9 + 20) / 4 = 10, (13 + 9 + 24) / 4 = 11.5, (12 + 7 + 16) / 4 = 8.75, (11 + 8 + 22) / 4 = 10.25. quarter: 40 × 0.25 = 10, 44 × 0.25 = 11, 39 × 0.25 = 9.75, 38 × 0.25 = 9.5. blend: 10, 11, 10, 9.5. ratio: 0 / 2 = 0, 2 / 4 = 0.5, -4 / 5 = -0.8, 3 / 3 = 1. scaled: 20, 24, 16, 22."
+}

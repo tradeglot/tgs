@@ -1,0 +1,10 @@
+{
+  "id": "tgs-01/core-ranges-loops",
+  "standard": "TGS-1",
+  "kind": "run",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "expected": "expected.csv",
+  "tolerance": 1e-09,
+  "why": "Spec §6 and core.md §1.6: `a..b` is half-open and `a..=b` includes b; `a..a` is empty, `a..=a` has one element, and `b < a` is empty (no counting down). `0..4` sums 0 + 1 + 2 + 3 = 6; `0..=4` sums 0 + 1 + 2 + 3 + 4 = 10; `3..3` runs 0 times; `3..=3` runs once with i = 3; `5..2` runs 0 times. The `while` loop multiplies 1 by 3 until it is at least 100: 3, 9, 27, 81, 243. The same on every bar."
+}

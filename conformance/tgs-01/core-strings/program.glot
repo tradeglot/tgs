@@ -1,0 +1,17 @@
+glot 0.3
+
+indicator "String functions"
+
+plot(str.len("héllo"), "len_code_points")
+plot(str.len(str.upper("straße")), "upper_sharp_s")
+plot(str.len(str.substring("héllo", 1, 3)), "substring")
+plot(str.len(str.replace("a-b-c", "-", "")), "replace_first")
+plot(str.len(str.replace_all("a-b-c", "-", "")), "replace_all")
+plot(str.index_of("abcabc", "c", 3) ?? -1, "index_of")
+plot(str.contains("Gold/USD", "USD") ? 1 : 0, "contains")
+plot(str.len("ab" + "cd"), "concat")
+plot(str.to_number("1e3") ?? -1.0, "num_exp")
+plot(str.to_number("-2.5") ?? -1.0, "num_neg")
+plot(str.to_number("4,116.40") ?? -1.0, "num_thousands")
+plot(str.to_number("0x1A") ?? -1.0, "num_hex")
+plot(str.len(str.trim("  x  ")), "trim")

@@ -1,0 +1,5 @@
+time,len_code_points,upper_sharp_s,substring,replace_first,replace_all,index_of,contains,concat,num_exp,num_neg,num_thousands,num_hex,trim
+1000,5,7,2,4,3,5,1,4,1000,-2.5,-1,-1,1
+2000,5,7,2,4,3,5,1,4,1000,-2.5,-1,-1,1
+3000,5,7,2,4,3,5,1,4,1000,-2.5,-1,-1,1
+4000,5,7,2,4,3,5,1,4,1000,-2.5,-1,-1,1
