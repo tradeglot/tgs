@@ -1,0 +1,13 @@
+{
+  "id": "tgs-01/expert-on-trade",
+  "standard": "TGS-1",
+  "kind": "backtest",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "options": {
+    "costs": "none",
+    "inSamplePct": 50
+  },
+  "expected": "expected.json",
+  "why": "Trade events (glot-spec decisions.md item 1.65): `on_trade(ev)` runs for each event found on a bar's price path, before that bar's `on_bar`. Bar 0 is flat, so `on_bar` buys 1 lot with SL 1 below the fill; it fills at bar 1's open, 10 (SL 9; event `filled`). Bar 1's low 9.6 stays above 9. Bar 2's path is open 10.3, high 10.4 (nearer the open), low 8.5, close 9.2, so the SL at 9 is reached on the way down: the trade closes at 9 (`stopped_out`, pnl 9 - 10 = -1). `on_trade` sets `stopped` before bar 2's `on_bar`, so no new buy is placed on bars 2 to 4. One trade, net -1.00. Without the handler the expert would buy again at bar 3's open, 9.2, and hold to the end (10.8), giving two trades."
+}

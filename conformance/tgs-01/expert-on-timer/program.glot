@@ -1,0 +1,15 @@
+glot 0.3
+
+expert "Hourly flat" (account = netting)
+
+on_bar(M15) {
+    if position.size == 0 {
+        trade.buy(size = lots(1), id = "L")
+    }
+}
+
+on_timer(every = 1h) {
+    if position.size != 0 {
+        trade.close()
+    }
+}

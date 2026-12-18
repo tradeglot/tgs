@@ -1,0 +1,26 @@
+glot 0.3
+
+indicator "Class methods"
+
+class Band {
+    mid: float
+    width: float = 1.0
+    fn around(mid: float) -> Band {
+        Band { mid: mid }
+    }
+    fn upper(self) -> float {
+        self.mid + self.width
+    }
+    fn widen(self, by: float) {
+        self.width += by
+    }
+    fn avg(self) -> float {
+        ta.sma(close, 2)
+    }
+}
+
+var b = Band.around(10.0)
+b.widen(0.5)
+plot(b.upper(), "upper")
+plot(b.avg(), "avg_a")
+plot(b.avg(), "avg_b")
