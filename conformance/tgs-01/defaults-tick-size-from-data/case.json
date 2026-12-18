@@ -1,0 +1,12 @@
+{
+  "id": "tgs-01/defaults-tick-size-from-data",
+  "standard": "TGS-1",
+  "kind": "backtest",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "options": {
+    "costs": "none"
+  },
+  "expected": "expected.json",
+  "why": "glot-spec decisions.md item 1.108: with no catalog entry the tick size is 0.01, or 10^-d when the data's prices have d > 2 decimals. The bars have 5 decimals, so the tick size is 0.00001 and prices print with 5 digits (item 1.106). The buy fills at bar 1's open, 1.10003; the TP level 1.10016 is already on the grid (with a 0.01 tick it would round to 1.10, below the entry). Bar 1 goes to its low first (0.00008 away, against 0.00017 to the high), then to the high, 1.10020, which reaches the TP: exit 1.10016. P&L (1.10016 - 1.10003) × 10,000 = 0.00013 × 10,000 = 1.30 USD (contract size 1, costs off; margin is not checked with the defaults). The quantity prints with the 4 decimals of qty_step 0.0001."
+}

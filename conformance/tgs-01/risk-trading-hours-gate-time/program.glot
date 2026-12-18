@@ -1,0 +1,13 @@
+glot 0.3
+
+strategy "Trading hours" (fill = pine, account = netting)
+
+risk {
+    trading_hours = session("0200-0400", "UTC")
+}
+
+if position.size == 0 {
+    trade.buy(size = lots(1), id = "L", reason = "flat")
+} else {
+    trade.close(reason = "flip")
+}

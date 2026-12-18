@@ -1,0 +1,7 @@
+glot 0.3
+
+strategy "Tick size from the data" (fill = pine, account = netting)
+
+if bar_index == 0 {
+    trade.buy(size = lots(10000), tp = level(1.10016), id = "L", reason = "probe")
+}

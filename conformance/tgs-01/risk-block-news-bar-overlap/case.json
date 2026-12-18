@@ -1,0 +1,14 @@
+{
+  "id": "tgs-01/risk-block-news-bar-overlap",
+  "standard": "TGS-1",
+  "kind": "backtest",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "options": {
+    "costs": "none",
+    "news": "news.csv",
+    "currencies": "XAU,USD"
+  },
+  "expected": "expected.json",
+  "why": "data-and-trading.md §8.1 and glot-spec decisions.md item 1.94: in a bar run `block_news` blocks when the news window overlaps the bar [time, time_close], not only when it holds the open time. H1 bars start at 00:00 UTC on 2023-11-14 (1,699,920,000,000), opens 10 to 15. The calendar (`news.csv`, symbol currencies XAU and USD) has a high-impact USD item at 02:30 and a medium one at 01:00. `news(impact = high, before = 15m, after = 15m)` blocks from high impact up, so the medium item is ignored (its window 00:45-01:15 would touch bars 0 and 1); the high item's window is 02:15-02:45. The program buys when flat and closes when long. Bar 0 buys (fills at bar 1's open, 11); bar 1 closes (bar 2's open, 12): +1. Bar 2 spans 02:00-03:00, which overlaps the window, so its buy is blocked with GLT-R1003 although its open, 02:00, is outside the window. Bar 3 (03:00-04:00) is clear; its buy fills at bar 4's open, 14 at 04:00, and bar 4's close fills at bar 5's open, 15: +1. Net 2.00."
+}

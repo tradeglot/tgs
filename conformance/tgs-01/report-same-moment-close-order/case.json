@@ -1,0 +1,12 @@
+{
+  "id": "tgs-01/report-same-moment-close-order",
+  "standard": "TGS-1",
+  "kind": "backtest",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "options": {
+    "costs": "none"
+  },
+  "expected": "expected.json",
+  "why": "glot-spec decisions.md item 1.106: trades that close at the same moment are listed by entry time, then by entry order_id; money strings have exactly the currency's minor digits (USD: 2), prices the symbol's digits (2 for the default tick size 0.01, item 1.108), quantities the decimals of qty_step (0.0001: 4). Hedging account. Bar 0 sends Z, then Y (so Z has the smaller order_id); both fill at bar 1's open, 10. Bar 1 sends X, which fills at bar 2's open, 11. `close_all` on bar 2 closes all three at bar 3's open, 21, at the same moment. Order: Z and Y (entry 10 at the same time, Z's order_id first), then X (later entry); not by id, which would give X, Y, Z. P&L 11.00, 11.00, 10.00; net 32.00."
+}

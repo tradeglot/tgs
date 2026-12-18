@@ -1,0 +1,13 @@
+{
+  "id": "tgs-01/risk-max-qty-total-pending",
+  "standard": "TGS-1",
+  "kind": "backtest",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "options": {
+    "costs": "none",
+    "maxQtyTotal": "1"
+  },
+  "expected": "expected.json",
+  "why": "data-and-trading.md §4.10 rule 5 and glot-spec decisions.md item 1.98: `max_qty_total` is per direction, as MT5 SYMBOL_VOLUME_LIMIT, and the side's volume is its positions plus its unfilled pending orders plus the order. The symbol's max_qty_total is 1 (option `maxQtyTotal`). Bar 0 places a buy limit of 1 lot at 5, which never fills (no low goes below 8.5): buy side 0 + 1 + 0 = 1, allowed. Bar 1's market buy of 1 lot would make the buy side 1 (pending) + 1 = 2 > 1, so it is rejected with GLT-R2102 even though no position is open. Bar 2's market sell of 1 lot counts only the sell side, 0 + 0 + 1 = 1, and passes; it fills at bar 3's open, 10, and the end of data closes it at the last close, 9: one trade, short, 10 - 9 = 1.00."
+}

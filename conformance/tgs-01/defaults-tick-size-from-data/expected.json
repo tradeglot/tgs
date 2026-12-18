@@ -1,0 +1,12 @@
+{
+  "segments.full.trades": 1,
+  "segments.full.netProfit": {
+    "amount": "1.30",
+    "currency": "USD"
+  },
+  "trades.0.qty": "10000.0000",
+  "trades.0.entry_price": "1.10003",
+  "trades.0.tp": "1.10016",
+  "trades.0.exit_price": "1.10016",
+  "trades.0.exit_cause": "tp"
+}

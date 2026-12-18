@@ -1,0 +1,25 @@
+{
+  "segments.full.trades": 3,
+  "segments.full.netProfit": {
+    "amount": "32.00",
+    "currency": "USD"
+  },
+  "trades.0.id": "Z",
+  "trades.0.pnl": {
+    "amount": "11.00",
+    "currency": "USD"
+  },
+  "trades.0.entry_price": "10.00",
+  "trades.0.qty": "1.0000",
+  "trades.1.id": "Y",
+  "trades.1.pnl": {
+    "amount": "11.00",
+    "currency": "USD"
+  },
+  "trades.2.id": "X",
+  "trades.2.pnl": {
+    "amount": "10.00",
+    "currency": "USD"
+  },
+  "trades.2.exit_price": "21.00"
+}

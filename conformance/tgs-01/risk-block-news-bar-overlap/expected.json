@@ -1,0 +1,11 @@
+{
+  "segments.full.trades": 2,
+  "segments.full.netProfit": {
+    "amount": "2.00",
+    "currency": "USD"
+  },
+  "trades.0.entry_price": "11.00",
+  "trades.1.entry_time": 1699934400000,
+  "trades.1.entry_price": "14.00",
+  "warnings.0.code": "GLT-R1003"
+}

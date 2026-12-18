@@ -1,0 +1,12 @@
+{
+  "id": "tgs-01/risk-cooldown-inclusive",
+  "standard": "TGS-1",
+  "kind": "backtest",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "options": {
+    "costs": "none"
+  },
+  "expected": "expected.json",
+  "why": "data-and-trading.md §8.1 and glot-spec decisions.md item 1.94: `cooldown_after_loss` passes when the gate time (the bar's open `time` in a bar run) is at or after the losing close's event time plus the duration. H1 bars start at 00:00 UTC on 2023-11-14 (1,699,920,000,000). Bar 0 buys with SL 1 below the fill; it fills at bar 1's open, 10, SL 9. Bar 1 (open 10, high 10.2, low 8.5) reaches the high first (0.2 away, against 1.5), then the low: the SL fills at 9 and, with `fill = pine`, its event time is bar 1's time, 01:00. P&L -1. The cooldown of 2h ends at 03:00. Bars 1 (01:00) and 2 (02:00) are blocked with GLT-R1004, although bar 2 closes at 03:00. Bar 3 opens at 03:00, exactly the end, and passes (inclusive); its buy fills at bar 4's open, 12 at 04:00, SL 11, never reached (bars 4 and 5 stay above 11.5 and 12.5). The end of data closes it at the last close, 13.25: +1.25. Net -1 + 1.25 = 0.25."
+}

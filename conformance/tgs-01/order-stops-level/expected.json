@@ -1,0 +1,10 @@
+{
+  "segments.full.trades": 2,
+  "trades.0.id": "A",
+  "trades.0.exit_cause": "sl",
+  "trades.0.exit_price": "9.50",
+  "trades.1.id": "C",
+  "trades.1.entry_price": "9.00",
+  "trades.1.sl": "8.50",
+  "warnings.0.code": "GLT-R2105"
+}

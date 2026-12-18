@@ -1,0 +1,10 @@
+{
+  "segments.full.trades": 1,
+  "segments.full.netProfit": {
+    "amount": "1.00",
+    "currency": "USD"
+  },
+  "trades.0.id": "S",
+  "trades.0.side": "sell",
+  "warnings.0.code": "GLT-R2102"
+}

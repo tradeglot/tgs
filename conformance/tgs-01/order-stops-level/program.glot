@@ -1,0 +1,13 @@
+glot 0.3
+
+strategy "Stops level" (fill = pine, account = hedging)
+
+if bar_index == 0 {
+    trade.buy(size = lots(1), sl = dist.price(0.5), id = "A", reason = "market")
+}
+if bar_index == 1 {
+    trade.buy(size = lots(1), type = limit, price = 9.0, sl = level(8.6), id = "B", reason = "too_close")
+}
+if bar_index == 2 {
+    trade.buy(size = lots(1), type = limit, price = 9.0, sl = level(8.5), id = "C", reason = "at_level")
+}

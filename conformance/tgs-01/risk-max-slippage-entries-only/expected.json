@@ -1,0 +1,12 @@
+{
+  "segments.full.trades": 2,
+  "segments.full.netProfit": {
+    "amount": "0.45",
+    "currency": "USD"
+  },
+  "trades.0.entry_price": "10.05",
+  "trades.0.exit_price": "9.00",
+  "trades.1.entry_price": "9.50",
+  "trades.1.exit_price": "11.00",
+  "warnings.0.code": "GLT-R1014"
+}

@@ -1,0 +1,13 @@
+glot 0.3
+
+strategy "Slippage limit on entries" (fill = pine, account = netting)
+
+risk {
+    max_slippage = dist.price(0.1)
+}
+
+if position.size == 0 {
+    trade.buy(size = lots(1), id = "L", reason = "flat")
+} else {
+    trade.close(reason = "flip")
+}
