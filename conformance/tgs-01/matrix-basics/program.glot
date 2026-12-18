@@ -1,0 +1,19 @@
+glot 0.3
+
+indicator "Matrix basics"
+
+let m = matrix.from_rows(array.from(array.from(2.0, 1.0), array.from(4.0, 3.0)))
+let t = matrix.transpose(m)
+let p = matrix.mul(m, t)
+let inv = matrix.inverse(m)
+let x = matrix.solve(m, array.from(5.0, 13.0))
+plot(matrix.det(m), "det")
+plot(matrix.get(t, 0, 1), "t01")
+plot(matrix.get(p, 1, 0), "mul10")
+plot(matrix.get(inv, 0, 0), "inv00")
+plot(matrix.get(inv, 0, 1), "inv01")
+plot(x[0], "x0")
+plot(x[1], "x1")
+plot(matrix.sum(m), "sum")
+plot(matrix.trace(m), "trace")
+plot(matrix.get(matrix.add(m, 1.0), 1, 1), "add_scalar")

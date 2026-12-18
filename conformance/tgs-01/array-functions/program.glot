@@ -1,0 +1,34 @@
+glot 0.3
+
+indicator "Array functions"
+
+let a = array.from(3.0, na, 1.0, 2.0, 1.0)
+let f = array.from(1.0, 2.0, 2.0, 4.0)
+let r = a.copy()
+r.reverse()
+let m = a.map(|x| x * 2.0)
+let g = f.filter(|x| x > 1.5)
+let q = array.from(1.0, 2.0, 3.0)
+let removed = q.remove(0)
+let after_remove = q[0]
+q.insert(0, 9.0)
+let after_insert = q[0]
+let popped = q.pop()
+plot(a.sum(), "sum")
+plot(a.avg(), "avg")
+plot(a.median(), "median")
+plot(a.variance(), "variance")
+plot(a.min(), "min")
+plot(a.index_of(1.0) ?? -1, "index_of")
+plot(f.binary_search(2.0), "bsearch")
+plot(f.binary_search(3.0), "bsearch_miss")
+plot(f.upper_bound(2.0), "upper")
+plot(a.reduce(0.0, |acc, x| acc + (x ?? 0.0)), "reduce")
+plot(m[0], "map0")
+plot(g.size(), "filter")
+plot(r[0], "reverse0")
+plot(removed, "removed")
+plot(after_remove, "after_remove")
+plot(after_insert, "after_insert")
+plot(popped, "pop")
+plot(q.size(), "size")

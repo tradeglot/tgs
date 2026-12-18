@@ -1,0 +1,20 @@
+glot 0.3
+
+indicator "Rounding and domains"
+
+plot(math.round(2.5), "r_half")
+plot(math.round(-2.5), "r_neg_half")
+plot(math.round(1.005, 2), "r_binary")
+plot(math.round(1234.5, -2), "r_neg_digits")
+plot(math.round_to_step(1.125, 0.25), "step_half")
+plot(math.round_to_step(-1.125, 0.25), "step_neg_half")
+plot(math.floor(-2.5), "floor")
+plot(math.ceil(-2.5), "ceil")
+plot(math.trunc(-2.7), "trunc")
+plot(math.sign(-3.0), "sign")
+plot(math.clamp(15.0, 0.0, 10.0), "clamp")
+plot(math.min(1.0, na) ?? -1.0, "min_na")
+plot(math.sqrt(-1.0) ?? -1.0, "sqrt_neg")
+plot(math.log(0.0) ?? -1.0, "log0")
+plot(math.pow(-8.0, 0.5) ?? -1.0, "pow_neg")
+plot(math.abs(-4), "abs_int")

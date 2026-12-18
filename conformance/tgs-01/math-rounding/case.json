@@ -1,0 +1,10 @@
+{
+  "id": "tgs-01/math-rounding",
+  "standard": "TGS-1",
+  "kind": "run",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "expected": "expected.csv",
+  "tolerance": 1e-09,
+  "why": "core.md §2.4 and §3: one rounding rule, half away from zero, computed exactly on the binary value. round(2.5) = 3 and round(-2.5) = -3. round(1.005, 2) = 1 because the binary value of 1.005 is 1.00499999999999989..., below the half. round(1234.5, -2): 12.345 hundreds round to 12, so 1,200. round_to_step(1.125, 0.25): 1.125 / 0.25 = 4.5 steps, exactly half (both numbers are exact in binary), away from 0: 5 steps = 1.25; for -1.125 it is -1.25. floor(-2.5) = -3, ceil(-2.5) = -2, trunc(-2.7) = -2, sign(-3) = -1, clamp(15, 0, 10) = 10. min(1, na) is na (no na skipping), so `?? -1.0` gives -1. Outside the domain the result is na: sqrt(-1), log(0) and pow(-8, 0.5) all give -1 through `??`. abs(-4) = 4. The same on every bar."
+}

@@ -1,0 +1,13 @@
+{
+  "id": "tgs-01/order-freeze-level-modify",
+  "standard": "TGS-1",
+  "kind": "backtest",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "options": {
+    "costs": "none",
+    "freezeLevel": "0.5"
+  },
+  "expected": "expected.json",
+  "why": "data-and-trading.md §4.4 and §4.13, glot-spec decisions.md item 1.100: a pending order's price is measured from the price that triggers it (the ask for a buy limit; with costs off it is the path price, here the close 10), and a level whose distance is at or below `freeze_level` is frozen and cannot be modified (GLT-R2105). freeze_level is 0.5 (option `freezeLevel`). Bar 0 places a buy limit at 9.5. On bar 1 (close 10) the order is 10 - 9.5 = 0.5 away, at the freeze level, so `trade.modify(\"P\", price = 9.0)` is rejected with GLT-R2105 and the order stays at 9.5. Bar 2 (open 10, high 10.2, low 9.4) goes to the high first, then down through 9.5: the limit fills at 9.5 (at 9.0 it would not have filled). The end of data closes it at the last close, 10: +0.50."
+}

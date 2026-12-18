@@ -1,0 +1,10 @@
+{
+  "id": "tgs-01/time-parts",
+  "standard": "TGS-1",
+  "kind": "run",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "expected": "expected.csv",
+  "tolerance": 1e-09,
+  "why": "core.md §5.3: the extraction functions read the wall clock of `tz` (default UTC) at instant t; day of week and week of year are ISO 8601 (Monday = 1; week 1 holds the first Thursday). Bar times: 1,609,675,200,000 = Sunday 2021-01-03 12:00 UTC: dow 7, and the week is ISO week 53 of 2020 (2021's week 1 starts on Monday 4 January); New York is on EST (UTC-5): 07:00 on the 3rd. 1,709,164,800,000 = Thursday 2024-02-29 00:00 UTC (a leap day): ISO week 9; in New York 19:00 on the 28th. 1,720,062,942,250 = Thursday 2024-07-04 03:15:42.250 UTC: minute 15, second 42, ISO week 27; New York is on EDT (UTC-4), 23:15 on the 3rd, so daylight saving is applied. 1,735,601,400,000 = Monday 2024-12-30 23:30 UTC: dow 1 and ISO week 1 (the week of Thursday 2025-01-02); New York 18:30 on the 30th."
+}

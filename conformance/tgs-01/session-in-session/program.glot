@@ -1,0 +1,9 @@
+glot 0.3
+
+indicator "Sessions"
+
+let ny = session("0930-1600:12345", "America/New_York")
+let night = session("2200-0600:6", "UTC")
+plot(in_session(ny) ? 1 : 0, "ny")
+plot(in_session(night) ? 1 : 0, "night_sat")
+plot(in_session(session("24x7", "UTC")) ? 1 : 0, "always")

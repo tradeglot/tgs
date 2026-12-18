@@ -1,0 +1,7 @@
+glot 0.3
+
+indicator "Matrix dimension mismatch"
+
+let m = matrix.new(2, 2, 1.0)
+let s = matrix.new(3, 2, 1.0)
+plot(matrix.get(matrix.mul(m, s), 0, 0), "x")

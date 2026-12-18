@@ -1,0 +1,5 @@
+glot 0.3
+
+indicator "Clamp with lo above hi"
+
+plot(math.clamp(1.0, 2.0, 1.0), "x")

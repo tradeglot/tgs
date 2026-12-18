@@ -1,0 +1,10 @@
+{
+  "id": "tgs-01/matrix-singular",
+  "standard": "TGS-1",
+  "kind": "run",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "expected": "expected.csv",
+  "tolerance": 1e-09,
+  "why": "core.md §9: [[1, 2], [2, 4]] has rank 1. LU with partial pivoting swaps the rows (pivot 2), the multiplier is 0.5 and the second row becomes [1 - 1, 2 - 2] = [0, 0]: the pivot 0 is below the singular threshold, so try_inverse gives na (1), and det = -1 × 2 × 0 = 0 (a -0.0 compares equal to 0). The same on every bar."
+}
