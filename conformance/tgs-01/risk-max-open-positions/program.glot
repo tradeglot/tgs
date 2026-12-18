@@ -1,0 +1,17 @@
+glot 0.3
+
+strategy "Max positions" (fill = pine, account = hedging)
+
+risk {
+    max_open_positions = 1
+}
+
+if bar_index == 0 {
+    trade.buy(size = lots(1), id = "A", reason = "first")
+}
+if bar_index == 1 {
+    trade.buy(size = lots(1), id = "B", reason = "second")
+}
+if bar_index == 2 {
+    trade.close_all(reason = "done")
+}

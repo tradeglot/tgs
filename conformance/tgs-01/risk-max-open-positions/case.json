@@ -1,0 +1,12 @@
+{
+  "id": "tgs-01/risk-max-open-positions",
+  "standard": "TGS-1",
+  "kind": "backtest",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "options": {
+    "costs": "none"
+  },
+  "expected": "expected.json",
+  "why": "data-and-trading.md §8.1 and §8.3 step 9: `max_open_positions` counts open positions (not pending orders). A is placed on bar 0 and fills at bar 1's open, 10.5. On bar 1 one position is open, so B (which would open a second position on the hedging account) is blocked by the risk gate with GLT-R1008 and never fills. close_all on bar 2 closes A at bar 3's open, 20: one trade, P&L 20 - 10.5 = 9.50 (1 lot, contract size 1, costs off)."
+}

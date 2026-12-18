@@ -1,0 +1,10 @@
+glot 0.3
+
+strategy "On close" (fill = pine, account = netting, process_on_close = true)
+
+if bar_index == 0 {
+    trade.buy(size = lots(1), id = "L", reason = "probe")
+}
+if bar_index == 2 {
+    trade.close("L", reason = "done")
+}

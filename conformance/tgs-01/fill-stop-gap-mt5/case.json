@@ -1,0 +1,12 @@
+{
+  "id": "tgs-01/fill-stop-gap-mt5",
+  "standard": "TGS-1",
+  "kind": "backtest",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "options": {
+    "costs": "none"
+  },
+  "expected": "expected.json",
+  "why": "data-and-trading.md §4.17 (glot-spec decisions.md item 1.84): a `stop` order or an SL reached through a gap fills at the price of the point (the worse price) with both fill models; only limits and TPs differ. The buy stop at 11 is placed on bar 0. Bar 1 opens at 12, above 11, so it fills at 12 with `fill = mt5`. Its SL (10.5) is checked on the rest of the same bar: price goes from 12 down to the low 10 on segments and passes 10.5, so the SL fills at its level 10.5. P&L 10.5 - 12 = -1.50 with 1 lot of contract size 1 and costs off."
+}

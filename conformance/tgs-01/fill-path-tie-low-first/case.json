@@ -1,0 +1,12 @@
+{
+  "id": "tgs-01/fill-path-tie-low-first",
+  "standard": "TGS-1",
+  "kind": "backtest",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "options": {
+    "costs": "none"
+  },
+  "expected": "expected.json",
+  "why": "data-and-trading.md §4.17, `fill = pine` path: open, the extreme nearer to the open, the other extreme, close; when high and low are equally far from the open, low comes first. The market buy fills at bar 1's open, 10, with SL 9 and TP 11, checked on the rest of the same bar. Bar 1: high 11.5 and low 8.5 are both 1.5 from the open, so the path goes down first and reaches the SL at 9 before the TP: exit 9, P&L -1.00 (1 lot, contract size 1, costs off)."
+}

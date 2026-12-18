@@ -1,0 +1,7 @@
+glot 0.3
+
+strategy "Stop through a gap" (fill = mt5, account = netting)
+
+if bar_index == 0 {
+    trade.buy(size = lots(1), type = stop, price = 11.0, sl = level(10.5), id = "B", reason = "breakout")
+}

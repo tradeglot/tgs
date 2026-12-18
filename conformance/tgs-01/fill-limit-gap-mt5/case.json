@@ -1,0 +1,12 @@
+{
+  "id": "tgs-01/fill-limit-gap-mt5",
+  "standard": "TGS-1",
+  "kind": "backtest",
+  "program": "program.glot",
+  "data": "bars.csv",
+  "options": {
+    "costs": "none"
+  },
+  "expected": "expected.json",
+  "why": "data-and-trading.md §4.17 (glot-spec decisions.md items 1.60 and 1.84), costs off, 1 lot of contract size 1. The buy limit at 9 is placed on bar 0; bar 0's low 8.9 is below 9 but an order only takes part from the next path point after the run that placed it, so it cannot fill on bar 0. Bar 1 opens at 8, already below 9: the limit is reached through a gap (the first point of a bar is a jump), and with `fill = mt5` it fills at its own level, 9 (as the MT5 Strategy Tester). Bar 2 rises from 9 through 11 on a segment (open 9, low 9, high 11.5), so the TP at 11 fills at its level. P&L 11 - 9 = 2.00."
+}
