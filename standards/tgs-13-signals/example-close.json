@@ -1,0 +1,27 @@
+{
+  "spec": "TGS-13/1.0",
+  "bot_id": "bot_7Hq2Lm",
+  "bot_version": "1.3.0",
+  "position_key": "pos_5TzR8",
+  "signal_id": "sig_01JDX7Q4M4",
+  "seq": 1844,
+  "issued_at": "2026-12-02T11:45:00.000Z",
+  "valid_until": "2026-12-02T11:50:00.000Z",
+  "action": "close",
+  "instrument": {
+    "id": "TG:FX:XAUUSD",
+    "ref_price": "4124.90",
+    "ref_source": "tradeglot-ref",
+    "ref_time": "2026-12-02T11:45:00.000Z"
+  },
+  "size": {
+    "mode": "fraction",
+    "value": "1.0"
+  },
+  "reason_code": "exit_long",
+  "signature": {
+    "alg": "ed25519",
+    "key_id": "tgs-13-test-key",
+    "value": "jSDwRwaBftFD2FxyXkJy6e43XquXxfJHG7tzMRPtwYIqE2P_kqH4fu_0cx7g5RYMul_CpgmL_i5iqQH2KLpqAA"
+  }
+}

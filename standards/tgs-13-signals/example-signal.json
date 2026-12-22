@@ -38,7 +38,7 @@
   "reason_code": "breakout_long",
   "signature": {
     "alg": "ed25519",
-    "key_id": "tg-sig-2026-12",
-    "value": "example-not-a-real-signature"
+    "key_id": "tgs-13-test-key",
+    "value": "SI0RAbNWy3Ht4yOkS15kFuz0-RcyALnQfrXhlyxI2xW2iqExriwRlImhqX04uE_gysjg0unk1J3SUXpeNMRGAA"
   }
 }

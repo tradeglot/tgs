@@ -1,0 +1,14 @@
+{
+  "note": "A published test key. A receiver must never trust it outside its tests.",
+  "message": "example-signal.json",
+  "canonical": "{\"action\":\"open\",\"bot_id\":\"bot_7Hq2Lm\",\"bot_version\":\"1.3.0\",\"instrument\":{\"id\":\"TG:FX:XAUUSD\",\"ref_price\":\"4116.40\",\"ref_source\":\"tradeglot-ref\",\"ref_time\":\"2026-12-02T10:15:03.050Z\"},\"issued_at\":\"2026-12-02T10:15:03.120Z\",\"max_slippage\":{\"unit\":\"price\",\"value\":\"1.50\"},\"order\":{\"limit_price\":null,\"type\":\"market\"},\"position_key\":\"pos_5TzR8\",\"reason_code\":\"breakout_long\",\"seq\":1842,\"side\":\"buy\",\"signal_id\":\"sig_01JDX7Q4M2\",\"size\":{\"mode\":\"risk_pct\",\"value\":\"1.0\"},\"spec\":\"TGS-13/1.0\",\"stop_loss\":{\"distance\":\"7.80\",\"unit\":\"price\"},\"take_profit\":{\"distance\":\"15.60\",\"unit\":\"price\"},\"valid_until\":\"2026-12-02T10:20:03.120Z\"}",
+  "privateSeed": "eQobK8DF3uBRjWAXIw6nY7ebvNxzMX-YTzP9ZQmZ-Io",
+  "publicKey": {
+    "kty": "OKP",
+    "crv": "Ed25519",
+    "kid": "tgs-13-test-key",
+    "x": "PM4l3-TX9aLqjFzBM9yC6tIxrIB4KvMlotga7iDf4l4",
+    "alg": "EdDSA",
+    "use": "sig"
+  }
+}
