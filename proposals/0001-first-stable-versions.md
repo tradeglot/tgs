@@ -33,4 +33,4 @@ TGS-1: 121 cases, all passed by the reference implementation. TGS-3 and TGS-13: 
 ## Alternatives considered
 
 - **Release everything at once.** Refused: a 1.0 label on a standard without an implementation would promise something nobody has tried.
-- **Keep the drafts until every comparison with Pine Script and MetaTrader 5 is made.** Refused: those comparisons can change conversion tables, not the Glot rules (glot-spec, decision 1.130).
+- **Keep the drafts until every comparison with Pine Script and MetaTrader 5 is made.** Refused: those comparisons can change conversion tables, not the Glot rules (glot-spec decisions.md item 1.130).
