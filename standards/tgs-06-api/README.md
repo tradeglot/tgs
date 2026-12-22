@@ -73,7 +73,7 @@ A catalog entry states the highest level its method can support (`max_level`). T
 
 - Prices, sizes, money, fees and distances are **decimal strings** (`"4116.40"`), never JSON numbers.
 - Times are RFC 3339 in UTC with milliseconds (`2026-12-17T08:30:00.120Z`). A source that uses broker server time states its UTC offset in its catalog entry.
-- Instruments use TradeGlot ids (`TG:FX:XAUUSD`, `TG:CRYPTO:BTCUSDT`) plus the venue's own symbol.
+- Instruments use TradeGlot ids (`TG:FX:XAUUSD`, `TG:CR:BTCUSDT`) plus the venue's own symbol.
 - Order sizes from TradeGlot bots are `risk_pct` or `equity_pct` (TGS-13); the venue adapter converts to units or lots per account.
 - Field names are `snake_case`. Unknown fields are ignored by readers, so additions never break them.
 

@@ -8,4 +8,12 @@ Changes to a standard follow a public proposal process, with a comment period be
 4. **Decision:** the maintainers accept, ask for changes, or decline, with the reason written in the pull request. An accepted proposal updates the standard, its schema and its conformance cases in the same pull request, and moves the standard's version.
 5. **Accepted proposals are not edited.** A later change is a new proposal that names the one it replaces.
 
+## Index
+
+| Proposal | Title | Status |
+| --- | --- | --- |
+| [0001](0001-first-stable-versions.md) | First stable versions: TGS-1, TGS-3, TGS-8, TGS-13 | Accepted with the 1.0 release |
+
+The first 1.0 version of a standard has no users to break, so the maintainers accept it without a comment period and say so in its proposal. The periods above apply to every change after it.
+
 Versioning: within one major version a standard only adds (optional fields, new enum values, new cases). Changing the meaning of a field needs a new major version, served in parallel for the period the standard states.

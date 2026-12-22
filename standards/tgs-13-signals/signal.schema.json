@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.tradeglot.com/tgs-13/1.0/signal.schema.json",
   "title": "TGS-13 signal message 1.0",
-  "description": "Draft proposal. Standard: standards/tgs-13-signals/README.md.",
+  "description": "Standard: standards/tgs-13-signals/README.md.",
   "type": "object",
   "required": [
     "spec",
@@ -98,8 +98,7 @@
         "type": {
           "enum": [
             "market",
-            "limit",
-            "stop"
+            "limit"
           ]
         },
         "limit_price": {
@@ -113,7 +112,31 @@
           ]
         }
       },
-      "additionalProperties": false
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "type": {
+            "const": "limit"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "limit_price"
+        ],
+        "properties": {
+          "limit_price": {
+            "type": "string"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "limit_price": {
+            "type": "null"
+          }
+        }
+      }
     },
     "size": {
       "type": "object",
@@ -136,10 +159,18 @@
       "additionalProperties": false
     },
     "stop_loss": {
-      "$ref": "#/$defs/Distance"
+      "$ref": "#/$defs/StopMove"
     },
     "take_profit": {
-      "$ref": "#/$defs/Distance"
+      "oneOf": [
+        {
+          "$ref": "#/$defs/Distance"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "null: no target"
     },
     "max_slippage": {
       "type": "object",
@@ -200,7 +231,12 @@
           "order",
           "size",
           "stop_loss"
-        ]
+        ],
+        "properties": {
+          "stop_loss": {
+            "$ref": "#/$defs/Distance"
+          }
+        }
       }
     },
     {
@@ -230,6 +266,76 @@
               }
             }
           }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "const": "modify"
+          }
+        }
+      },
+      "then": {
+        "anyOf": [
+          {
+            "required": [
+              "stop_loss"
+            ]
+          },
+          {
+            "required": [
+              "take_profit"
+            ]
+          }
+        ],
+        "properties": {
+          "size": false,
+          "order": false
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "const": "close"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "size"
+        ],
+        "properties": {
+          "size": {
+            "properties": {
+              "mode": {
+                "const": "fraction"
+              }
+            }
+          },
+          "stop_loss": false,
+          "take_profit": false,
+          "order": false
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "const": "cancel"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "size": false,
+          "stop_loss": false,
+          "take_profit": false,
+          "order": false
         }
       }
     }
@@ -290,6 +396,51 @@
       "not": {
         "pattern": "^0(\\.0+)?$"
       }
+    },
+    "StopMove": {
+      "type": "object",
+      "required": [
+        "unit",
+        "distance"
+      ],
+      "properties": {
+        "unit": {
+          "enum": [
+            "price",
+            "pip",
+            "atr"
+          ]
+        },
+        "distance": {
+          "$ref": "#/$defs/SignedDecimal"
+        },
+        "atr_period": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "atr_timeframe": {
+          "type": "string"
+        }
+      },
+      "if": {
+        "properties": {
+          "unit": {
+            "const": "atr"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "atr_period",
+          "atr_timeframe"
+        ]
+      },
+      "additionalProperties": false
+    },
+    "SignedDecimal": {
+      "type": "string",
+      "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+      "description": "Decimal number written as a string; negative only for a stop beyond the entry price"
     }
   }
 }

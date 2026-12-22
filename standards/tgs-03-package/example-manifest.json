@@ -3,7 +3,7 @@
   "name": "lananh/gold-breakout",
   "version": "1.0.0",
   "kind": "strategy",
-  "glot": "0.3",
+  "glot": "1.0",
   "compiler": { "version": "0.1.0", "bytecodeVersion": 1, "tzdata": "2026a", "currencyTable": "2026.1" },
   "entry": "gold_breakout",
   "declaration": { "fill": "mt5", "account": "netting", "calcOn": "close", "timeframe": "M15", "overlay": true },

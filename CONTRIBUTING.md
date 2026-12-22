@@ -1,6 +1,6 @@
 # Contributing to TradeGlot Standards (TGS)
 
-The standards are drafts in development. Every standard may still change before its 1.0 version is accepted through a proposal (see proposals/).
+TGS-1, TGS-3, TGS-8 and TGS-13 are at version 1.0 and only add within 1.x. The other standards are drafts or planned and may still change. Changes go through a proposal (see proposals/).
 
 ## Ways to help
 

@@ -6,7 +6,7 @@ check: cases schemas hygiene
 cases:
     @python3 scripts/run_conformance.py --validate
 
-# Needs: pip install jsonschema
+# Needs: pip install jsonschema cryptography
 schemas:
     @python3 scripts/check_schemas.py
 

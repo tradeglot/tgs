@@ -1,0 +1,13 @@
+{
+  "note": "A published test key. Never sign a real package with it.",
+  "manifest": "example-source-manifest.json",
+  "canonical": "{\"compiler\":{\"bytecodeVersion\":0,\"currencyTable\":\"none\",\"tzdata\":\"none\",\"version\":\"0.1.0\"},\"declaration\":{\"overlay\":true},\"dependencies\":[],\"encryption\":\"none\",\"entries\":[{\"path\":\"source/src/main.glot\",\"sha256\":\"sha256:331b1b6bb9170a47a385a2bb4e747c04ad5ac6b5d0ae5d2346bff98cfd4f14cb\",\"size\":472},{\"path\":\"tests/results.json\",\"sha256\":\"sha256:8a6fbfefbf7f151ab60d22e9737d00963046ea8196f6cdf1c6d81474503c4cf2\",\"size\":59}],\"entry\":\"src/main.glot\",\"format\":\"glotpkg/1\",\"glot\":\"1.0\",\"inputs\":[{\"default\":3,\"name\":\"fast\",\"type\":\"int\"},{\"default\":8,\"name\":\"slow\",\"type\":\"int\"}],\"kind\":\"strategy\",\"license\":\"MIT\",\"models\":[],\"name\":\"demo/sma-cross\",\"requires\":{},\"tests\":{\"count\":2},\"version\":\"1.0.0\"}",
+  "packageHash": "sha256:df27ee2349321b6c3e1838e05a794931f9360722e348bb4d9096811f457b05db",
+  "privateSeed": "PT64lc8FHu-PYKS33czgYf2dsbwAX_Tdm-fTvqYYLZ4",
+  "signature": {
+    "alg": "ed25519",
+    "keyId": "PbieyHuZtPDu0kKh6eCtv6ctt9iErSSisA-B1KOcPsM",
+    "publicKey": "mC4_20Wht-ibq9I_pyhxsOGTdGn8cm-6z1ngB1qSiYE",
+    "signature": "U4CtIdgmxnuRQYZ5cR83kK0xKiPA_jURB5zbaEBJgNIznKtH0pV6pXjdmsBruQluJkZZ4lqygE22505Ycf15Cw"
+  }
+}
