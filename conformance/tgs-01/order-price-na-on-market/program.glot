@@ -3,5 +3,5 @@ glot 0.3
 strategy "price = na on a market order" (fill = pine, account = netting)
 
 if bar_index == 0 {
-    trade.buy(size = equity_pct(10), type = market, price = na, id = "L", reason = "probe")
+    trade.buy(size = equity_pct(10%), type = market, price = na, id = "L", reason = "probe")
 }

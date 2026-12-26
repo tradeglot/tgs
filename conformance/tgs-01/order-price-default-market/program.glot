@@ -3,5 +3,5 @@ glot 0.3
 strategy "Price with the default type" (fill = pine, account = netting)
 
 if bar_index == 0 {
-    trade.buy(size = equity_pct(10), price = close - dist.price(1), id = "L", reason = "probe")
+    trade.buy(size = equity_pct(10%), price = close - dist.price(1), id = "L", reason = "probe")
 }
