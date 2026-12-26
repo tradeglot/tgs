@@ -5,6 +5,6 @@
   "program": "program.glot",
   "expectFailure": true,
   "expectCode": "GLT-E0311",
-  "expectLocation": "6:53",
-  "why": "data-and-trading.md §4.2 and glot-spec decisions.md item 1.110: with a literal `type = market`, any `price` other than the literal na is compile error GLT-E0311. Item 1.105: an error about an argument points at that argument; `price` starts at line 6, column 53 (four spaces, `trade.buy(` from column 5, `size = equity_pct(10), ` from 15, `type = market, ` from 38)."
+  "expectLocation": "6:54",
+  "why": "data-and-trading.md §4.2 and glot-spec decisions.md item 1.110: with a literal `type = market`, any `price` other than the literal na is compile error GLT-E0311. Item 1.105: an error about an argument points at that argument; `price` starts at line 6, column 54 (four spaces, `trade.buy(` from column 5, `size = equity_pct(10%), ` from 15, `type = market, ` from 39)."
 }

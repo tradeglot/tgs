@@ -3,5 +3,5 @@ glot 0.3
 strategy "Limit order without a price" (fill = pine, account = netting)
 
 if bar_index == 0 {
-    trade.buy(size = equity_pct(10), type = limit, id = "L", reason = "probe")
+    trade.buy(size = equity_pct(10%), type = limit, id = "L", reason = "probe")
 }
